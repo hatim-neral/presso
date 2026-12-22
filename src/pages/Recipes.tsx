@@ -1,26 +1,16 @@
-import { JIGGER_SIDES_ML } from '../shop/catalog'
 import { CoffeeQuiz } from '../home/CoffeeQuiz'
 import { PageHeader, SiteFooter } from '../site/Chrome'
-import { DrinkList } from '../site/sections'
+import { PourTitle } from '../site/PourTitle'
+import { Glasses } from '../site/sections'
 
-const [SMALL, BIG] = JIGGER_SIDES_ML
-
-/** every drink we make with it, then the three-tap quiz for anyone who can't pick */
+/** every drink, drawn to scale in its glass, then the three-tap quiz for anyone who can't pick */
 export default function Recipes() {
   return (
     <>
-      <PageHeader current="recipes" />
+      <PageHeader current="recipes" overlay />
       <main>
-        <DrinkList
-          h="h1"
-          title="Recipes"
-          lede={
-            <>
-              One jigger of PRESSO, then whatever&rsquo;s in the fridge. {SMALL}&nbsp;ml for a normal cup, {BIG}&nbsp;ml for a strong
-              one.
-            </>
-          }
-        />
+        <PourTitle title="Recipes" lede="One jigger of PRESSO, then whatever's in your fridge. Every glass is drawn to scale." />
+        <Glasses />
         <CoffeeQuiz />
       </main>
       <SiteFooter />

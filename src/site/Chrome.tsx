@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { INSTAGRAM } from '../shop/catalog'
+import { INSTAGRAM, PACKS, rupees } from '../shop/catalog'
 
 const B = import.meta.env.BASE_URL
 
@@ -88,22 +88,39 @@ export function MenuButton({ current, className = '' }: { current?: PageId; clas
   )
 }
 
-/** header for the inner pages (the home page has its own, over the hero) */
-export function PageHeader({ current, hideBuy = false }: { current?: PageId; hideBuy?: boolean }) {
+/**
+ * The header on every page. `overlay` lays it over a poured title (or the home cup) instead of above the page;
+ * home leaves the logo out, because the logo is already poured in the cup.
+ */
+export function PageHeader({
+  current,
+  hideBuy = false,
+  overlay = false,
+  logo = true,
+}: {
+  current?: PageId
+  hideBuy?: boolean
+  overlay?: boolean
+  logo?: boolean
+}) {
   return (
-    <header className="page-header">
-      <a href={B} className="page-logo">
-        <img src={`${B}img/presso-wordmark.png`} alt="PRESSO home" width={2100} height={451} />
-      </a>
-      <nav aria-label="Main" className="page-nav">
+    <header className={`site-header${overlay ? ' is-overlay' : ''}`}>
+      {logo && (
+        <a href={B} className="site-logo">
+          <img src={`${B}img/presso-wordmark.png`} alt="PRESSO home" width={2100} height={451} />
+        </a>
+      )}
+      <nav aria-label="Main" className="site-nav">
         <NavLinks current={current} className="nav-link" />
-        <MenuButton current={current} className="page-menu" />
+      </nav>
+      <div className="site-actions">
+        <MenuButton current={current} className="nav-menu" />
         {!hideBuy && (
-          <a className="btn btn-red btn-small" href={`${B}checkout/`}>
-            Get a bottle
+          <a className="buy-pill" href={`${B}checkout/`}>
+            Get a bottle <span>{rupees(PACKS.single.price)}</span>
           </a>
         )}
-      </nav>
+      </div>
     </header>
   )
 }
@@ -111,18 +128,21 @@ export function PageHeader({ current, hideBuy = false }: { current?: PageId; hid
 export function SiteFooter() {
   return (
     <footer className="footer">
-      <a href={B} className="footer-logo">
-        <img src={`${B}img/presso-wordmark.png`} alt="PRESSO home" width={2100} height={451} />
+      <div className="footer-top">
+        <p className="footer-line">Pour it. Mix it. Sip it.</p>
+        <nav aria-label="Footer" className="footer-links">
+          <a href={`${B}checkout/`}>Shop</a>
+          <NavLinks />
+          <a href={`${B}faq/`}>FAQ</a>
+          <a href={`${B}policies/#shipping`}>Shipping</a>
+          <a href={`${B}policies/#refunds`}>Refunds</a>
+          <a href={`${B}policies/#privacy`}>Privacy</a>
+          <a href={`${B}policies/#terms`}>Terms</a>
+        </nav>
+      </div>
+      <a href={B} className="footer-mark">
+        <img src={`${B}img/presso-wordmark.png`} alt="PRESSO home" width={2100} height={451} loading="lazy" />
       </a>
-      <nav aria-label="Footer" className="footer-links">
-        <a href={`${B}checkout/`}>Shop</a>
-        <NavLinks />
-        <a href={`${B}faq/`}>FAQ</a>
-        <a href={`${B}policies/#shipping`}>Shipping</a>
-        <a href={`${B}policies/#refunds`}>Refunds</a>
-        <a href={`${B}policies/#privacy`}>Privacy</a>
-        <a href={`${B}policies/#terms`}>Terms</a>
-      </nav>
       <p className="footer-note">&copy; 2026 PRESSO. Made by Hatim and Alanwar, from the hills of Chikmagalur.</p>
     </footer>
   )

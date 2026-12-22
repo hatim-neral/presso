@@ -1,6 +1,6 @@
 # PRESSO landing page
 
-Vite + React. The home page opens on a cup seen from above: the PRESSO mark poured in milk on espresso, which visitors stir with the mouse or a finger. Below it the page runs problem → solution → the bottle → drinks → closer, using three product photos generated with Gemini (prompts in `brand/GEMINI-PROMPTS.md`, originals in `brand/shots/`, web crops in `public/img/`).
+Vite + React. The home page opens on a cup seen from above: the PRESSO mark poured in milk on espresso, which visitors stir with the mouse or a finger. Every other page opens the same way, with its own title poured into the coffee. The site uses three product photos generated with Gemini (prompts in `brand/GEMINI-PROMPTS.md`, originals in `brand/shots/`, web crops in `public/img/`).
 
 ```
 npm install
@@ -60,6 +60,13 @@ npm run pack    # label, box and seal together
 - [liquid-glass-js](https://github.com/dashersw/liquid-glass-js) by Armagan Amcalar, MIT. Its refraction shader is adapted in `src/glass/liquidGlass.ts`.
 - [liquid-logo](https://github.com/paper-design/liquid-logo) by Paper, PolyForm Shield 1.0.0. Its Poisson bevel method and stripe shader are adapted in the bake step and in `src/hero/logoShader.ts`. PolyForm Shield allows any use except building a product that competes with Paper's; a coffee brand's website doesn't compete.
 - Familjen Grotesk, SIL Open Font License, via Fontsource
+
+## Look
+
+- Dark espresso throughout, tokens at the top of `src/index.css`: `--bg` #120805, `--ink` #f3e8d6 (milk), `--crema` #d9a467 for details, `--red` only on buy buttons. The café receipt and the stepper inside it stay on paper.
+- Type: Bagel Fat One (SIL OFL, `@fontsource/bagel-fat-one`) for display, matching the wordmark; Familjen Grotesk for text; Kalam only where the founders speak.
+- Page titles: `src/site/PourTitle.tsx` draws the title onto a canvas and pours it with the same fluid as the home hero. Screen readers get a real `h1`; without WebGL2 it shows as plain type.
+- Recipes are drawn to scale in `src/site/DrinkGlass.tsx` from the layers in `src/home/drinks.ts` (ml per layer, vessel, ice, orange), so changing a recipe changes the glass.
 
 ## Pages
 

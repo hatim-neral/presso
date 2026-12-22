@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { PageHeader, SiteFooter } from '../site/Chrome'
+import { PourTitle } from '../site/PourTitle'
 import { Bottle, HowItWorks, Maths, Packs } from '../site/sections'
 import { StickyBuy } from '../site/StickyBuy'
 
@@ -8,9 +9,10 @@ export default function Product() {
   const top = useRef<HTMLElement>(null)
   return (
     <>
-      <PageHeader current="product" />
-      <main className="product-page">
-        <Bottle h="h1" ref={top} />
+      <PageHeader current="product" overlay />
+      <main>
+        <PourTitle title="The bottle" lede="Espresso concentrate, brewed from 100% Arabica grown in the hills of Chikmagalur." />
+        <Bottle ref={top} />
         <HowItWorks />
         <Maths />
         <Packs />

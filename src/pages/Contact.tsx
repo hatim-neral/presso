@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent } from 'react'
 import { EMAIL, INSTAGRAM } from '../shop/catalog'
 import { PageHeader, Ph, SiteFooter } from '../site/Chrome'
+import { PourTitle } from '../site/PourTitle'
 
 const B = import.meta.env.BASE_URL
 
@@ -57,10 +58,9 @@ export default function Contact() {
 
   return (
     <>
-      <PageHeader current="contact" />
+      <PageHeader current="contact" overlay />
+      <PourTitle title="Contact" lede="Questions about an order, the coffee or anything else? Write to us. It's the two of us who reply." />
       <main className="page contact">
-        <h1>Contact</h1>
-        <p className="page-lede">Questions about an order, the coffee or anything else? Write to us. It&rsquo;s the two of us who reply.</p>
 
         <div className="contact-grid">
           <dl className="contact-ways">

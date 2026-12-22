@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createLatte, type Latte } from './hero/latte'
-import { PACKS, DRINKS_PER_BOTTLE, rupees } from './shop/catalog'
-import { MenuButton, NavLinks, SiteFooter } from './site/Chrome'
+import { DRINKS_PER_BOTTLE } from './shop/catalog'
+import { PageHeader, SiteFooter } from './site/Chrome'
 import { Packs } from './site/sections'
 import { StickyBuy } from './site/StickyBuy'
 
@@ -11,7 +11,7 @@ const B = import.meta.env.BASE_URL
 const DOORS = [
   {
     href: `${B}product/`,
-    title: 'The bottle',
+    title: 'Product',
     line: `300 ml of 100% Arabica espresso concentrate. ${DRINKS_PER_BOTTLE} drinks.`,
     img: `${B}img/packshot-800.webp`,
     pos: '50% 58%',
@@ -70,7 +70,7 @@ export default function App() {
 
   return (
     <>
-      <header ref={heroRef} className={`cup${fallback ? ' is-flat' : ''}`}>
+      <section ref={heroRef} className={`cup${fallback ? ' is-flat' : ''}`} aria-label="A cup of PRESSO to stir">
         <canvas ref={canvasRef} className="cup-canvas" aria-hidden="true" />
         {fallback && (
           <div className="cup-fallback">
@@ -78,15 +78,7 @@ export default function App() {
           </div>
         )}
 
-        <nav className="cup-nav" aria-label="Main">
-          <div className="cup-links">
-            <NavLinks className="nav-link" />
-            <MenuButton className="nav-menu" />
-          </div>
-          <a className="cup-buy" href={`${B}checkout/`}>
-            Get a bottle <span>{rupees(PACKS.single.price)}</span>
-          </a>
-        </nav>
+        <PageHeader overlay logo={false} />
 
         <h1 className="visually-hidden">PRESSO, espresso concentrate from the hills of Chikmagalur</h1>
 
@@ -106,26 +98,19 @@ export default function App() {
             </button>
           )}
         </div>
-      </header>
+      </section>
       <main>
-        <section className="doors" aria-labelledby="doors-title">
-          <h2 id="doors-title" className="visually-hidden">
-            Find your way around
-          </h2>
-          <ul className="doors-list">
-            {DOORS.map((d) => (
-              <li key={d.href}>
-                <a className="door" href={d.href}>
-                  <span className="door-img">
-                    <img src={d.img} alt="" width={800} height={1000} loading="lazy" style={{ objectPosition: d.pos }} />
-                  </span>
-                  <span className="door-title">{d.title}</span>
-                  <span className="door-line">{d.line}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <nav className="index" aria-label="Explore PRESSO">
+          {DOORS.map((d) => (
+            <a key={d.href} className="index-row" href={d.href}>
+              <span className="index-word">{d.title}</span>
+              <span className="index-line">{d.line}</span>
+              <span className="index-img">
+                <img src={d.img} alt="" width={800} height={1000} loading="lazy" style={{ objectPosition: d.pos }} />
+              </span>
+            </a>
+          ))}
+        </nav>
 
         <Packs />
       </main>

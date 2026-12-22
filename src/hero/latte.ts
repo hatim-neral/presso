@@ -4,7 +4,6 @@
  * and the milk (dye) swirls, marbles and slowly turns the cup into a latte.
  */
 
-const LOGO_ASPECT = 2100 / 451
 const INJECT_SECONDS = 1.6
 
 const VS = `#version 300 es
@@ -187,7 +186,24 @@ type Double = { read: FBO; write: FBO; swap(): void; w: number; h: number }
 
 export type Latte = { pourAgain(): void; destroy(): void; setActive(on: boolean): void; onFirstStir(cb: () => void): void }
 
-export function createLatte(canvas: HTMLCanvasElement, logoUrl: string, { reduced = false } = {}): Latte | null {
+/** where the milk mark sits: its width and the height of its centre, in css px, for a cup this size */
+export type Place = (w: number, h: number, aspect: number) => { lw: number; cy: number }
+
+/** the home page's logo: big, a little above the middle */
+export const placeLogo: Place = (w, h, aspect) => ({
+  lw: w < 700 ? w * 0.86 : Math.min(w * 0.74, 1240, h * 0.3 * aspect),
+  cy: h * (w < 700 ? 0.38 : 0.45),
+})
+
+/**
+ * Pour a mark in milk and let people stir it.
+ * `source` is an image URL (the wordmark) or a canvas with white text drawn on it (a page title).
+ */
+export function createLatte(
+  canvas: HTMLCanvasElement,
+  source: string | HTMLCanvasElement,
+  { reduced = false, place = placeLogo }: { reduced?: boolean; place?: Place } = {},
+): Latte | null {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false })
   if (!gl) return null
   gl.getExtension('EXT_color_buffer_float')
@@ -313,25 +329,31 @@ export function createLatte(canvas: HTMLCanvasElement, logoUrl: string, { reduce
   // ---- the logo, as a texture ----
   const logoTex = gl.createTexture()!
   let logoReady = false
-  const img = new Image()
-  img.onload = () => {
+  let aspect = 1
+  const upload = (src: TexImageSource, w: number, h: number) => {
     gl.bindTexture(gl.TEXTURE_2D, logoTex)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src)
+    aspect = w / h
     logoReady = true
   }
-  img.src = logoUrl
+  if (typeof source === 'string') {
+    const img = new Image()
+    img.onload = () => upload(img, img.naturalWidth, img.naturalHeight)
+    img.src = source
+  } else {
+    upload(source, source.width, source.height)
+  }
 
   /** where the milk logo goes, in uv (origin bottom-left) */
   const logoRect = () => {
     const w = canvas.clientWidth,
       h = canvas.clientHeight
-    const lw = w < 700 ? w * 0.86 : Math.min(w * 0.74, 1240, h * 0.3 * LOGO_ASPECT)
-    const lh = lw / LOGO_ASPECT
-    const cy = h * (w < 700 ? 0.38 : 0.45)
+    const { lw, cy } = place(w, h, aspect)
+    const lh = lw / aspect
     return [(w - lw) / 2 / w, 1 - (cy + lh / 2) / h, lw / w, lh / h]
   }
 

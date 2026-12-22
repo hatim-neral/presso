@@ -2,6 +2,7 @@ import type { ReactNode, Ref } from 'react'
 import {
   BOTTLE_ML,
   DRINKS_PER_BOTTLE,
+  JIGGER_PRICE,
   JIGGER_SIDES_ML,
   PACKS,
   SHELF_LIFE,
@@ -11,30 +12,18 @@ import {
   rupees,
   subPrice,
 } from '../shop/catalog'
-import { Arrow, Note } from './Hand'
+import { Note } from './Hand'
+import { DrinkGlass } from './DrinkGlass'
 import { CafeMaths } from '../home/CafeMaths'
-import { DRINKS, type Drink } from '../home/drinks'
+import { DRINKS } from '../home/drinks'
 
 /**
  * The site's big sections, shared by the pages that show them:
- * home (packs), product (bottle, how it works, maths, packs), about (story) and recipes (drink list).
- * `h` sets the heading level, so a section can open a page as its h1.
+ * home (packs), product (bottle, how it works, maths, packs), about (story) and recipes (the glasses).
  */
 
 const B = import.meta.env.BASE_URL
 const [SMALL, BIG] = JIGGER_SIDES_ML
-
-type H = 'h1' | 'h2'
-
-export function Jiggers({ n }: { n: number }) {
-  return (
-    <span className="dots" role="img" aria-label={`${n * SMALL} ml`}>
-      {Array.from({ length: n }, (_, i) => (
-        <i key={i} />
-      ))}
-    </span>
-  )
-}
 
 /** the box's roast scale: filled, half and empty beans out of five */
 function RoastScale({ level }: { level: number }) {
@@ -47,7 +36,7 @@ function RoastScale({ level }: { level: number }) {
   )
 }
 
-/** a buy button with a different nudge each time it appears */
+/** a buy button with a line of reason beside it */
 export function BuyLine({ href = `${B}checkout/`, label = 'Get a bottle', children }: { href?: string; label?: string; children: ReactNode }) {
   return (
     <div className="buy-line">
@@ -59,87 +48,137 @@ export function BuyLine({ href = `${B}checkout/`, label = 'Get a bottle', childr
   )
 }
 
+/** the bottle: a photo, a price you can't miss, and the label read out as a spec sheet */
+export function Bottle({ ref }: { ref?: Ref<HTMLElement> }) {
+  return (
+    <section ref={ref} id="bottle" className="bottle" aria-label="The bottle">
+      <figure className="bottle-shot">
+        <img
+          src={`${B}img/packshot-1400.webp`}
+          srcSet={`${B}img/packshot-800.webp 800w, ${B}img/packshot-1400.webp 1400w`}
+          sizes="(max-width: 760px) 92vw, 42vw"
+          alt="A 300 ml clear glass bottle of PRESSO espresso concentrate with a gold cap and a brown topographic label"
+          width={1400}
+          height={2193}
+        />
+      </figure>
+
+      <div className="bottle-info">
+        <p className="bottle-price">
+          <span className="display">{rupees(PACKS.single.price)}</span>
+          <span>
+            a bottle of {BOTTLE_ML}&nbsp;ml.
+            <br />
+            {DRINKS_PER_BOTTLE} drinks, about a month of one a day.
+          </span>
+        </p>
+
+        <dl className="spec">
+          <div>
+            <dt>Coffee</dt>
+            <dd>100% Arabica, from the hills of Chikmagalur</dd>
+          </div>
+          <div>
+            <dt>Roast</dt>
+            <dd>
+              Medium&ndash;dark <RoastScale level={3.5} />
+            </dd>
+          </div>
+          <div>
+            <dt>Tastes of</dt>
+            <dd>Nuts, caramel, milk chocolate</dd>
+          </div>
+          <div>
+            <dt>Keeps</dt>
+            <dd>
+              {SHELF_LIFE.sealed} sealed, {SHELF_LIFE.opened} in the fridge once opened
+            </dd>
+          </div>
+          <div>
+            <dt>Jigger</dt>
+            <dd>
+              Steel, {SMALL}&nbsp;ml one side and {BIG}&nbsp;ml the other. Free with your first order, {rupees(JIGGER_PRICE)} after.
+            </dd>
+          </div>
+        </dl>
+
+        <div className="bottle-buy">
+          <a className="btn btn-red" href={`${B}checkout/?pack=single`}>
+            Get a bottle
+          </a>
+          <a className="btn btn-line" href={`${B}checkout/?pack=triple`}>
+            Three for {rupees(PACKS.triple.price)}
+          </a>
+        </div>
+        <p className="bottle-small">
+          Or <a href={`${B}checkout/?pack=single&plan=monthly`}>one every month</a> for {rupees(subPrice('single'))}, pause any time.
+        </p>
+      </div>
+    </section>
+  )
+}
+
+/** how it works: three words, as big as the page allows */
+export function HowItWorks() {
+  return (
+    <section id="how" className="how" aria-labelledby="how-title">
+      <h2 id="how-title" className="section-title">
+        How it works
+      </h2>
+      <div className="how-grid">
+        <ol className="how-steps">
+          <li>
+            <span className="how-word">Shake.</span>
+            <p>It settles while it sits in the fridge, so give it a few shakes first.</p>
+          </li>
+          <li>
+            <span className="how-word">Pour.</span>
+            <p>
+              {SMALL}&nbsp;ml into a glass with the jigger. Flip it for {BIG}&nbsp;ml on a deadline day.
+            </p>
+          </li>
+          <li>
+            <span className="how-word">Top up.</span>
+            <p>Cold milk, hot water, tonic or just ice. No machine, nothing to wash.</p>
+          </li>
+        </ol>
+        <figure className="how-shot">
+          <img
+            src={`${B}img/pour-1400.webp`}
+            srcSet={`${B}img/pour-800.webp 800w, ${B}img/pour-1400.webp 1400w`}
+            sizes="(max-width: 760px) 100vw, 44vw"
+            alt="PRESSO being poured from the bottle into a steel jigger etched with the PRESSO mark, above a glass of iced milk"
+            width={1400}
+            height={1556}
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </section>
+  )
+}
+
 /** the problem, as a bill */
-export function Maths({ h: Hd = 'h2' }: { h?: H }) {
+export function Maths() {
   return (
     <section className="maths" aria-labelledby="maths-title">
       <div className="maths-text">
-        <Hd id="maths-title">In college, our cold coffee habit cost more than our mess bill.</Hd>
+        <h2 id="maths-title">In college, our cold coffee habit cost more than our mess bill.</h2>
         <p>
           The machine wanted counter space and a YouTube degree. Instant tasted like instant. The café two kilometres away tasted
-          great and charged like it.
+          great and charged like it. So we made the thing we wanted.
         </p>
-        <p>So we made the thing we wanted: real espresso, already brewed, in a bottle you pour from.</p>
-        <BuyLine>Try your own numbers on the receipt. Then try a bottle.</BuyLine>
+        <p>Put in your own habit. The receipt does the rest.</p>
       </div>
-
       <CafeMaths />
     </section>
   )
 }
 
-/** how it works, scribbled on the photo */
-export function HowItWorks({ h: Hd = 'h2' }: { h?: H }) {
-  return (
-    <section id="how" className="how" aria-labelledby="how-title">
-      <figure className="how-shot">
-        <img
-          src={`${B}img/pour-1400.webp`}
-          srcSet={`${B}img/pour-800.webp 800w, ${B}img/pour-1400.webp 1400w`}
-          sizes="(max-width: 760px) 100vw, 58vw"
-          alt="PRESSO being poured from the bottle into a steel jigger etched with the PRESSO mark, above a glass of iced milk"
-          width={1400}
-          height={1556}
-          loading="lazy"
-        />
-        <div className="scribble s-jigger">
-          <Note tilt={-4}>
-            {SMALL}&nbsp;ml side: a normal cup
-            <br />
-            flip it, {BIG}&nbsp;ml: deadline days
-          </Note>
-          <Arrow />
-        </div>
-        <div className="scribble s-glass">
-          <Arrow flip />
-          <Note tilt={3}>milk + ice. that&rsquo;s the recipe.</Note>
-        </div>
-        <div className="scribble s-cap">
-          <Note tilt={-2}>no machine. nothing to wash.</Note>
-        </div>
-      </figure>
-
-      <div className="how-text">
-        <Hd id="how-title">The whole manual fits in three lines.</Hd>
-        <ol className="steps">
-          <li>
-            <span className="step-word">Shake</span>
-            <p>the bottle.</p>
-          </li>
-          <li>
-            <span className="step-word">Pour</span>
-            <p>
-              {SMALL}&nbsp;ml into a glass, or {BIG}&nbsp;ml if you like it strong.
-            </p>
-          </li>
-          <li>
-            <span className="step-word">Top up</span>
-            <p>with cold milk, hot water, tonic or just ice.</p>
-          </li>
-        </ol>
-        <BuyLine>
-          {rupees(PACKS.single.price)} a bottle. That&rsquo;s {DRINKS_PER_BOTTLE} drinks, so about a month of one a day. Or{' '}
-          <a href={`${B}checkout/?pack=single&plan=monthly`}>get one every month</a> for {rupees(subPrice('single'))}.
-        </BuyLine>
-      </div>
-    </section>
-  )
-}
-
 /** our story, as a letter */
-export function Story({ h: Hd = 'h2' }: { h?: H }) {
+export function Story() {
   return (
-    <section id="story" className="story" aria-labelledby="story-title">
+    <section id="story" className="story" aria-label="Our story">
       <div className="story-inner">
         <div className="story-photos">
           <figure className="taped t1">
@@ -153,20 +192,13 @@ export function Story({ h: Hd = 'h2' }: { h?: H }) {
             />
           </figure>
           <figure className="taped t2">
-            <img
-              src={`${B}img/cherries-700.webp`}
-              alt="Ripe red coffee cherries on a branch at a Chikmagalur estate"
-              width={700}
-              height={953}
-            />
+            <img src={`${B}img/cherries-700.webp`} alt="Ripe red coffee cherries on a branch at a Chikmagalur estate" width={700} height={953} />
           </figure>
-          <Note className="photos-note" tilt={-3}>
-            Chikmagalur. not our photos, we were too busy talking to take any.
-          </Note>
+          <p className="photos-note">Chikmagalur. Not our photos: we were too busy talking to take any.</p>
         </div>
 
         <article className="letter">
-          <Hd id="story-title">We went to Chikmagalur for a weekend. We came back with a company.</Hd>
+          <h2>We went to Chikmagalur for a weekend. We came back with a company.</h2>
           <p>It was supposed to be a college trip. Three days in Chikmagalur, a homestay, one trek, far too much Maggi.</p>
           <p>
             On the second morning we wandered into a coffee estate and asked the owner one question: how do you roast these beans?
@@ -176,6 +208,10 @@ export function Story({ h: Hd = 'h2' }: { h?: H }) {
             He walked us through the drying yards. He made us smell the beans at every stage of the roast. He brewed the same coffee
             five different ways just to prove a point: most of what makes coffee good happens long before it reaches your cup.
           </p>
+          <blockquote className="letter-pull">
+            <p>Coffee in India started in these hills, with seven beans smuggled in from Yemen.</p>
+            <footer>What the owner told us, somewhere around the third cup</footer>
+          </blockquote>
           <p>
             On the bus back we couldn&rsquo;t stop talking about it. Back at college, all we had was a jar of instant and a café we
             couldn&rsquo;t afford every day. Good coffee at home seemed to need a machine, a barista course or a lot of money.
@@ -192,9 +228,6 @@ export function Story({ h: Hd = 'h2' }: { h?: H }) {
             </Note>
             <p>Hatim Neral and Alanwar Telia, the two people behind PRESSO</p>
           </div>
-          <Note className="letter-aside" tilt={2}>
-            fun fact the owner told us: coffee in India started in these hills, with seven beans smuggled in from Yemen in the 1600s.
-          </Note>
         </article>
       </div>
       <p className="credit">
@@ -213,112 +246,29 @@ export function Story({ h: Hd = 'h2' }: { h?: H }) {
   )
 }
 
-/** the bottle, read like its own label */
-export function Bottle({ h: Hd = 'h2', ref }: { h?: H; ref?: Ref<HTMLElement> }) {
+/** every drink we make, each drawn in its glass to scale */
+export function Glasses() {
   return (
-    <section ref={ref} id="bottle" className="bottle" aria-labelledby="bottle-title">
-      <figure className="bottle-shot">
-        <img
-          src={`${B}img/packshot-1400.webp`}
-          srcSet={`${B}img/packshot-800.webp 800w, ${B}img/packshot-1400.webp 1400w`}
-          sizes="(max-width: 760px) 92vw, 40vw"
-          alt="A 300 ml clear glass bottle of PRESSO espresso concentrate with a gold cap and a brown topographic label"
-          width={1400}
-          height={2193}
-        />
-        <a className="sticker" href={`${B}checkout/`} aria-label={`Buy a bottle for ${rupees(PACKS.single.price)}`}>
-          <strong>{rupees(PACKS.single.price)}</strong>
-          <span>{DRINKS_PER_BOTTLE} drinks</span>
-        </a>
-      </figure>
-
-      <div className="bottle-text">
-        <Hd id="bottle-title">One bottle, about a month of coffee.</Hd>
-
-        <div className="label-card">
-          <p className="label-title">
-            100% Arabica Coffee
-            <span>Espresso Concentrate</span>
-          </p>
-          <dl>
-            <div>
-              <dt>Roast</dt>
-              <dd>
-                Medium&ndash;dark <RoastScale level={3.5} />
-              </dd>
-            </div>
-            <div>
-              <dt>Notes</dt>
-              <dd>Nutty, caramel, milk chocolate</dd>
-            </div>
-            <div>
-              <dt>From</dt>
-              <dd>The hills of Chikmagalur, India</dd>
-            </div>
-            <div>
-              <dt>Makes</dt>
-              <dd>
-                {DRINKS_PER_BOTTLE} drinks from {BOTTLE_ML}&nbsp;ml
-              </dd>
-            </div>
-            <div>
-              <dt>Keeps</dt>
-              <dd>
-                {SHELF_LIFE.sealed} sealed, {SHELF_LIFE.opened} once opened
-              </dd>
-            </div>
-          </dl>
-          <p className="label-foot">Pour it, Mix it, Sip it.</p>
-          <Note className="label-note n-roast" tilt={-5}>
-            dark enough for milk, not burnt
-          </Note>
-          <Note className="label-note n-notes" tilt={4}>
-            we argued about &ldquo;caramel&rdquo; for a week
-          </Note>
-        </div>
-
-        <p className="jigger-line">
-          The steel jigger has a {SMALL}&nbsp;ml side and a {BIG}&nbsp;ml side, with our mark laser-etched in black. Your first one
-          comes free.
-        </p>
-        <BuyLine href={`${B}checkout/?pack=triple`} label="Get three">
-          Sharing with flatmates? Three bottles for {rupees(PACKS.triple.price)}, that&rsquo;s {rupees(perBottle('triple'))} each.
-        </BuyLine>
-      </div>
-    </section>
-  )
-}
-
-/** the drinks, as a café menu: the home page's picks, or every recipe */
-export function DrinkList({ h: Hd = 'h2', drinks = DRINKS, title, lede }: { h?: H; drinks?: Drink[]; title: ReactNode; lede?: ReactNode }) {
-  return (
-    <section id="drinks" className="menu" aria-labelledby="drinks-title">
-      <div className="menu-head">
-        <div>
-          <Hd id="drinks-title">{title}</Hd>
-          {lede && <p className="menu-lede">{lede}</p>}
-        </div>
-        <p>
-          Each dot is {SMALL}&nbsp;ml. <Jiggers n={1} />
-        </p>
-      </div>
-      <ul className="menu-list">
-        {drinks.map((d) => (
-          <li key={d.id}>
-            <span className="menu-name">
-              {d.name}
-              {d.who && (
-                <Note as="span" className="menu-who" tilt={-3}>
-                  {d.who}
-                </Note>
-              )}
-            </span>
-            <Jiggers n={d.ml / SMALL} />
-            <span className="menu-recipe">{d.recipe}</span>
+    <section id="drinks" className="glasses" aria-labelledby="drinks-title">
+      <h2 id="drinks-title" className="visually-hidden">
+        Every drink
+      </h2>
+      <ul className="glasses-list">
+        {DRINKS.map((d) => (
+          <li key={d.id} className="glasses-item">
+            <DrinkGlass drink={d} />
+            <h3>{d.name}</h3>
+            <p className="glasses-dose">{d.ml}&nbsp;ml PRESSO</p>
+            <p className="glasses-recipe">{d.recipe}</p>
+            {d.who && (
+              <Note className="glasses-who" tilt={-3}>
+                {d.who}
+              </Note>
+            )}
           </li>
         ))}
       </ul>
-      <div className="buy-line buy-line-dark">
+      <div className="buy-line glasses-buy">
         <a className="btn btn-red" href={`${B}checkout/`}>
           Make your first one
         </a>
@@ -333,9 +283,7 @@ export function Packs() {
   return (
     <section id="order" className="closer" aria-labelledby="order-title">
       <div className="closer-text">
-        <h2 id="order-title">
-          <span>Pour it.</span> <span>Mix it.</span> <span>Sip it.</span>
-        </h2>
+        <h2 id="order-title">Get yours.</h2>
         <p>
           {BOTTLE_ML}&nbsp;ml of 100% Arabica espresso concentrate. {DRINKS_PER_BOTTLE} drinks, ready when you are.
         </p>
@@ -343,7 +291,7 @@ export function Packs() {
           <li>
             <span className="pack-name">{PACKS.single.name}</span>
             <span className="pack-price">{rupees(PACKS.single.price)}</span>
-            <a className="btn btn-cream" href={`${B}checkout/?pack=single`} aria-label={`Buy ${PACKS.single.name}`}>
+            <a className="btn btn-red" href={`${B}checkout/?pack=single`} aria-label={`Buy ${PACKS.single.name}`}>
               Buy
             </a>
           </li>
@@ -355,24 +303,22 @@ export function Packs() {
               </small>
             </span>
             <span className="pack-price">{rupees(PACKS.triple.price)}</span>
-            <a className="btn btn-cream" href={`${B}checkout/?pack=triple`} aria-label={`Buy ${PACKS.triple.name}`}>
+            <a className="btn btn-red" href={`${B}checkout/?pack=triple`} aria-label={`Buy ${PACKS.triple.name}`}>
               Buy
             </a>
           </li>
-          <li className="pack-sub">
+          <li>
             <span className="pack-name">
               Every month
               <small>1 bottle, pause or cancel any time</small>
             </span>
             <span className="pack-price">{rupees(subPrice('single'))}</span>
-            <a className="btn btn-cream" href={`${B}checkout/?pack=single&plan=monthly`} aria-label="Subscribe to a bottle every month">
+            <a className="btn btn-line" href={`${B}checkout/?pack=single&plan=monthly`} aria-label="Subscribe to a bottle every month">
               Subscribe
             </a>
           </li>
         </ul>
-        <Note className="closer-note" tilt={-3}>
-          the jigger&rsquo;s on us with your first order
-        </Note>
+        <p className="closer-small">The steel jigger comes free with your first order.</p>
       </div>
       <figure className="closer-shot">
         <img

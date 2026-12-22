@@ -1,6 +1,5 @@
 import { useId, useState } from 'react'
 import { CAFE_CUP, JIGGER_SIDES_ML, PACKS, perDrink, rupees } from '../shop/catalog'
-import { Note } from '../site/Hand'
 
 const WEEKS = 52
 
@@ -73,9 +72,9 @@ export function CafeMaths() {
           </div>
         </dl>
       </div>
-      <Note className="receipt-note" tilt={-6}>
-        <span aria-live="polite">that&rsquo;s {rupees(back)} back a year.</span>
-      </Note>
+      <p className="receipt-back" aria-live="polite">
+        <span className="display">{rupees(back)}</span> back in your pocket a year.
+      </p>
     </figure>
   )
 }
