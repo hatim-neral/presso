@@ -1,0 +1,73 @@
+{
+  "_readme": "Measure the bottle where the sticker will sit, edit these numbers and the text, then run: npm run label",
+  "bottle": {
+    "diameterAtLabelBottomMm": 56,
+    "diameterAtLabelTopMm": 43,
+    "labelHeightMm": 95,
+    "wrapFraction": 0.8
+  },
+  "print": {
+    "bleedMm": 2,
+    "safeMm": 3
+  },
+  "front": {
+    "origin": "FROM THE HILLS OF CHIKMAGALUR, INDIA",
+    "coordinates": "13.4211° N, 75.7607° E",
+    "product": "Espresso Concentrate",
+    "bean": "100% Arabica Coffee",
+    "tagline": "Pour it, Mix it, Sip it.",
+    "net": "Net Qty. 300 ml"
+  },
+  "info": {
+    "title": "100% Arabica Coffee",
+    "subtitle": "Espresso Concentrate",
+    "roast": "Medium – Dark Roast",
+    "roastLevel": 3.5,
+    "notesLabel": "Notes",
+    "notes": [
+      "Nutty",
+      "Caramel",
+      "Milk Chocolate"
+    ],
+    "howTo": [
+      "Shake well. Pour one jigger,",
+      "top with milk, water or ice."
+    ]
+  },
+  "legal": {
+    "lines": [
+      [
+        "Ingredients",
+        "Brewed coffee (100% Arabica),",
+        "water."
+      ],
+      [
+        "Storage",
+        "Refrigerate after opening.",
+        "Use within [__] days."
+      ],
+      [
+        "Mfd. & Mktd. by",
+        "[Company name]",
+        "[Address, City, PIN]"
+      ],
+      [
+        "FSSAI Lic. No.",
+        "[00000000000000]"
+      ],
+      [
+        "Batch [____]   Mfg. [__/__/__]"
+      ],
+      [
+        "Best before [__] days from mfg."
+      ],
+      [
+        "MRP ₹[___] (incl. of all taxes)"
+      ],
+      [
+        "Customer care",
+        "[phone / email]"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,1602 @@
+:root {
+  --cream: #fbf0dc;
+  --milk: #fff9f0;
+  --red: #d8261e;
+  --red-deep: #b51d16;
+  --espresso: #23110a;
+  --roast: #7a3d1c;
+  --crema: #ecc492;
+  --paper: #fffaf1;
+  --ink: #2448a8; /* ballpoint blue, for the handwritten notes */
+
+  --font: 'Familjen Grotesk Variable', 'Familjen Grotesk', system-ui, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1.125rem;
+  --step-1: 1.375rem;
+  --step-2: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --step-3: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+  --step-4: clamp(3.5rem, 2rem + 8vw, 9rem);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--espresso);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: var(--step-0);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-red {
+  background: var(--red);
+  color: var(--milk);
+}
+
+.btn-red:hover {
+  background: var(--red-deep);
+}
+
+.btn-quiet {
+  color: var(--espresso);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  padding: 0 1rem;
+}
+
+.btn-quiet:hover {
+  color: var(--red);
+}
+
+.btn-cream {
+  background: var(--cream);
+  color: var(--red);
+}
+
+.btn-cream:hover {
+  background: var(--milk);
+}
+
+.btn-cream:focus-visible {
+  outline-color: var(--cream);
+}
+
+.btn-small {
+  min-height: 2.6rem;
+  padding: 0 1.1rem;
+  font-size: 1rem;
+}
+
+/* text still waiting on a real detail */
+.ph {
+  background: #ffe7a3;
+  color: var(--espresso);
+  padding: 0 0.2em;
+  border-radius: 0.2em;
+}
+
+/* ---------- liquid glass ---------- */
+
+.glass {
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.35) inset,
+    0 10px 30px rgb(35 17 10 / 0.18);
+}
+
+.glass-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.glass-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.hero-canvas,
+.hero-fallback {
+  position: absolute !important;
+  inset: 0;
+}
+
+.hero-fallback {
+  display: grid;
+  place-items: center;
+}
+
+.hero-fallback img {
+  width: var(--logo-w);
+}
+
+.nav {
+  position: absolute;
+  top: clamp(1rem, 3vh, 1.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  z-index: 2;
+}
+
+.nav a {
+  position: relative;
+  z-index: 1;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--espresso);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease;
+}
+
+.nav a:hover {
+  background: rgb(255 249 240 / 0.45);
+}
+
+.nav a.nav-buy {
+  background: var(--red);
+  color: var(--milk);
+}
+
+.nav a.nav-buy:hover {
+  background: var(--red-deep);
+}
+
+.hero-copy {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--logo-cy) + var(--logo-h) / 2 + clamp(1.5rem, 5vh, 3.5rem));
+  transform: translate(-50%, 0.75rem);
+  width: min(92vw, 34rem);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s 700ms;
+  z-index: 2;
+}
+
+.is-built .hero-copy {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-line {
+  font-size: var(--step-1);
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.hero-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  display: inline-block;
+  margin-top: 1.1rem;
+  font-size: 1.35rem;
+  transform-origin: center;
+}
+
+.pour-again {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(1rem, 4vh, 2rem);
+  z-index: 2;
+  border: 0;
+  padding: 0.7rem 1.2rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--espresso);
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 500ms ease 300ms;
+}
+
+.is-built .pour-again {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ---------- handwriting ---------- */
+
+.note {
+  font-family: 'Kalam', 'Segoe Print', 'Bradley Hand', cursive;
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--ink);
+  transform: rotate(var(--tilt, -3deg));
+  transform-origin: left center;
+}
+
+.arrow {
+  flex: none;
+  width: 4.25rem;
+  height: auto;
+  color: var(--ink);
+}
+
+.menu .note,
+.closer .note {
+  color: var(--crema);
+}
+
+/* ---------- the maths (the problem, as a bill) ---------- */
+
+.maths {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: center;
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: clamp(5rem, 14vh, 9rem) var(--gutter) clamp(5rem, 12vh, 8rem);
+}
+
+.maths h2 {
+  max-width: 15ch;
+  font-size: var(--step-3);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.75rem;
+}
+
+.maths-text p {
+  max-width: 32em;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--roast);
+}
+
+.maths-text p + p {
+  margin-top: 1rem;
+  color: var(--espresso);
+  font-weight: 600;
+}
+
+.receipt {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 23rem);
+  margin: 0 0 3rem;
+  transform: rotate(2.5deg);
+  filter: drop-shadow(0 14px 22px rgb(35 17 10 / 0.14));
+}
+
+.receipt-paper {
+  padding: 1.75rem 1.5rem 2.25rem;
+  background: var(--paper);
+  /* torn, zig-zag bottom edge */
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+}
+
+.receipt-head {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding-bottom: 1rem;
+}
+
+.receipt dl {
+  margin: 0;
+}
+
+.receipt-inputs {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.25rem 0 1.1rem;
+}
+
+.receipt-input {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.receipt-range {
+  flex-wrap: wrap;
+}
+
+.receipt-range output {
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-range input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--red);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid rgb(35 17 10 / 0.18);
+  border-radius: 999px;
+  background: var(--milk);
+}
+
+.stepper button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 1.25rem;
+  color: var(--espresso);
+  cursor: pointer;
+}
+
+.stepper button:hover:not(:disabled) {
+  color: var(--red);
+}
+
+.stepper button:disabled {
+  color: rgb(35 17 10 / 0.3);
+  cursor: default;
+}
+
+.stepper output {
+  min-width: 1.75rem;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1.5px dashed rgb(35 17 10 / 0.3);
+}
+
+.receipt dt small {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--roast);
+}
+
+.receipt dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.receipt-us dt,
+.receipt-us dd {
+  color: var(--red);
+}
+
+.receipt .receipt-note {
+  position: absolute;
+  right: -1rem;
+  bottom: -2.6rem;
+  white-space: nowrap;
+  font-size: 1.55rem;
+  transform-origin: right center;
+}
+
+/* ---------- how it works, scribbled on the photo ---------- */
+
+.how {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vh, 4rem) var(--gutter) clamp(5rem, 12vh, 8rem);
+}
+
+.how-shot {
+  position: relative;
+  margin: 0;
+  container-type: inline-size;
+}
+
+.how-shot img {
+  width: 100%;
+  border-radius: 0.4rem;
+}
+
+.scribble {
+  position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.scribble .note {
+  /* written on a slip of paper stuck to the photo, so it reads on any part of it */
+  padding: 0.3em 0.65em 0.25em;
+  font-size: clamp(0.95rem, 2.9cqw, 1.4rem);
+  font-weight: 700;
+  background: var(--paper);
+  border-radius: 2px;
+  box-shadow: 0 6px 14px rgb(35 17 10 / 0.22);
+}
+
+.scribble .arrow {
+  width: clamp(2.5rem, 9cqw, 4.75rem);
+  stroke-width: 4.5;
+  /* a pale outline keeps the arrow visible on dark and light parts of the photo */
+  filter: drop-shadow(0 0 1.5px var(--paper)) drop-shadow(0 0 1.5px var(--paper));
+}
+
+.s-jigger {
+  left: 2.5%;
+  top: 17%;
+  flex-direction: column;
+}
+
+.s-jigger .arrow {
+  align-self: flex-end;
+  margin: 0.2rem -0.5rem 0 0;
+  transform: rotate(38deg);
+}
+
+.s-glass {
+  right: 3%;
+  top: 78%;
+  align-items: center;
+}
+
+.s-glass .note {
+  max-width: 10em;
+}
+
+.s-glass .arrow {
+  transform: scaleX(-1) rotate(10deg);
+}
+
+.s-cap {
+  right: 3%;
+  top: 5%;
+}
+
+.s-cap .note {
+  white-space: nowrap;
+}
+
+.how-text h2 {
+  font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.75rem);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--red);
+  margin-bottom: 2rem;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  font-size: var(--step-1);
+}
+
+.steps li::before {
+  content: counter(step) '.';
+  min-width: 1.5rem;
+  font-weight: 700;
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+.step-word {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.steps p {
+  color: var(--roast);
+}
+
+/* ---------- our story ---------- */
+
+.story {
+  position: relative;
+  padding: clamp(5rem, 14vh, 9rem) var(--gutter) clamp(3rem, 8vh, 5rem);
+  background: var(--cream) url('/img/topo-roast.svg') center / cover;
+  isolation: isolate;
+}
+
+.story::before {
+  /* fade the contour lines down so they sit behind the letter */
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(251 240 220 / 0.86);
+}
+
+.story-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+  max-width: 84rem;
+  margin: 0 auto;
+}
+
+.story-photos {
+  position: sticky;
+  top: 6rem;
+  display: grid;
+  padding-top: 1rem;
+}
+
+.taped {
+  position: relative;
+  margin: 0;
+  padding: 0.6rem 0.6rem 1.8rem;
+  background: var(--paper);
+  box-shadow: 0 10px 26px rgb(35 17 10 / 0.16);
+}
+
+.taped::before {
+  /* a strip of masking tape */
+  content: '';
+  position: absolute;
+  top: -0.8rem;
+  left: 50%;
+  width: 6rem;
+  height: 1.6rem;
+  background: rgb(236 196 146 / 0.75);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.taped img {
+  width: 100%;
+}
+
+.t1 {
+  transform: rotate(-3deg);
+}
+
+.t2 {
+  width: 62%;
+  margin: -3.5rem 0 0 auto;
+  transform: rotate(4deg);
+}
+
+.photos-note {
+  margin-top: 1.5rem;
+  max-width: 17em;
+}
+
+.letter {
+  position: relative;
+  max-width: 38rem;
+}
+
+.letter h2 {
+  font-size: var(--step-3);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin-bottom: 2rem;
+}
+
+.letter > p {
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+
+.letter > p + p {
+  margin-top: 1.1rem;
+}
+
+.sign {
+  margin-top: 2.25rem;
+}
+
+.sign .sign-names {
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sign p {
+  margin-top: 0.5rem;
+  font-size: var(--step--1);
+  color: var(--roast);
+}
+
+.letter .letter-aside {
+  margin-top: 2.5rem;
+  max-width: 24em;
+  padding-left: 1rem;
+  border-left: 2px solid var(--ink);
+  font-size: 1.2rem;
+}
+
+.credit {
+  max-width: 84rem;
+  margin: 3rem auto 0;
+  font-size: 0.8rem;
+  color: var(--roast);
+}
+
+/* ---------- the bottle, read like its label ---------- */
+
+.bottle {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: clamp(5rem, 12vh, 8rem) var(--gutter);
+}
+
+.bottle-shot {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  width: 100%;
+  max-width: 30rem;
+}
+
+.bottle-shot img {
+  width: 100%;
+  border-radius: 50% 50% 1rem 1rem / 18% 18% 1rem 1rem;
+  background: #eee3d2;
+}
+
+.sticker {
+  position: absolute;
+  right: -1rem;
+  top: 22%;
+  display: grid;
+  place-content: center;
+  width: 7.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--milk);
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.05;
+  transform: rotate(-12deg);
+  box-shadow: 0 6px 16px rgb(35 17 10 / 0.25);
+  transition: transform 200ms ease;
+}
+
+.sticker:hover {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.sticker strong {
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+}
+
+.sticker span {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sticker:focus-visible {
+  border-radius: 50%;
+}
+
+.bottle-text h2 {
+  max-width: 13ch;
+  font-size: var(--step-3);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  margin-bottom: 2rem;
+}
+
+/* a copy of the white card on the box */
+.label-card {
+  position: relative;
+  max-width: 27rem;
+  padding: 1.4rem 1.5rem 1.2rem;
+  background: var(--paper);
+  border-radius: 0.35rem;
+  box-shadow: 0 1px 0 rgb(35 17 10 / 0.06), 0 12px 30px rgb(35 17 10 / 0.1);
+}
+
+.label-title {
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.15;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--espresso);
+}
+
+.label-title span {
+  display: block;
+  font-size: var(--step-0);
+  font-weight: 500;
+  color: var(--roast);
+}
+
+.label-card dl {
+  margin: 0;
+}
+
+.label-card dl > div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgb(35 17 10 / 0.14);
+}
+
+.label-card dt {
+  color: var(--roast);
+  font-size: 1rem;
+}
+
+.label-card dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+}
+
+.label-foot {
+  padding-top: 0.8rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--roast);
+}
+
+.label-card .label-note {
+  position: absolute;
+  left: calc(100% + 0.75rem);
+  width: 11em;
+  font-size: 1.15rem;
+}
+
+.n-roast {
+  top: 5.6rem;
+}
+
+.n-notes {
+  top: 9.2rem;
+}
+
+.roast {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.roast i {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: #d9d4cf;
+}
+
+.roast i.full {
+  background: #7a4a2a;
+}
+
+.roast i.half {
+  background: linear-gradient(90deg, #7a4a2a 50%, #d9d4cf 50%);
+}
+
+.jigger-line {
+  max-width: 30em;
+  margin-top: 1.75rem;
+  color: var(--roast);
+}
+
+/* ---------- buy prompts ---------- */
+
+.buy-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 2rem;
+}
+
+.buy-line a:not(.btn) {
+  color: var(--red);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.buy-line p {
+  max-width: 30ch;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--roast);
+}
+
+.buy-line-dark {
+  margin-top: clamp(2rem, 5vh, 3rem);
+}
+
+.buy-line-dark p {
+  max-width: none;
+  color: var(--crema);
+}
+
+.sticky-buy {
+  position: fixed;
+  z-index: 20;
+  right: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.45rem 0.45rem 0.45rem 0.55rem;
+  border-radius: 999px;
+  background: var(--espresso);
+  color: var(--cream);
+  box-shadow: 0 12px 36px rgb(35 17 10 / 0.3);
+  transform: translateY(calc(100% + 2rem));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 250ms ease,
+    visibility 0s 380ms;
+}
+
+.sticky-buy.is-shown {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 250ms ease;
+}
+
+.sticky-buy img {
+  width: 2.6rem;
+  height: 2.6rem;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 50%;
+  background: #eee3d2;
+}
+
+.sticky-buy p {
+  display: grid;
+  line-height: 1.2;
+}
+
+.sticky-buy strong {
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.sticky-buy span {
+  font-size: 0.8rem;
+  color: var(--crema);
+}
+
+.sticky-buy .btn {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  font-size: 1rem;
+}
+
+.sticky-buy .btn:focus-visible {
+  outline-color: var(--cream);
+}
+
+/* ---------- what's your coffee? ---------- */
+
+.quiz {
+  background: var(--red);
+  color: var(--cream);
+  padding: clamp(4.5rem, 12vh, 8rem) var(--gutter);
+}
+
+.quiz-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+  max-width: 84rem;
+  margin: 0 auto;
+}
+
+.quiz-intro h2 {
+  font-size: var(--step-4);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  margin-bottom: 1.25rem;
+}
+
+.quiz-intro > p {
+  max-width: 24em;
+  font-size: var(--step-1);
+  line-height: 1.4;
+}
+
+.quiz-progress {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.quiz-progress li {
+  padding: 0.35rem 0.85rem;
+  border: 2px solid rgb(251 240 220 / 0.45);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: rgb(251 240 220 / 0.75);
+}
+
+.quiz-progress li.is-now {
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+.quiz-progress li.is-done {
+  border-color: var(--cream);
+  background: var(--cream);
+  color: var(--red);
+}
+
+.quiz-card {
+  min-height: 25rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--paper);
+  color: var(--espresso);
+  border-radius: 0.4rem;
+  box-shadow: 0 24px 50px rgb(80 10 6 / 0.35);
+  transform: rotate(-1deg);
+}
+
+.quiz-step,
+.quiz-result {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  animation: quiz-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes quiz-in {
+  from {
+    opacity: 0;
+    transform: translateX(1.25rem);
+  }
+}
+
+.quiz-count {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--roast);
+}
+
+.quiz-card h3 {
+  font-size: var(--step-3);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.quiz-card h3:focus {
+  outline: none;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.quiz-option {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1.4rem 1.25rem;
+  border: 2px solid rgb(35 17 10 / 0.18);
+  border-radius: 1rem;
+  background: var(--milk);
+  font: inherit;
+  text-align: left;
+  color: var(--espresso);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.quiz-option:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+.quiz-option:active {
+  transform: scale(0.98);
+}
+
+.quiz-option:focus-visible {
+  border-radius: 1rem;
+}
+
+.quiz-option strong {
+  font-size: var(--step-2);
+  letter-spacing: -0.025em;
+}
+
+.quiz-option span {
+  font-family: 'Kalam', cursive;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.quiz-back {
+  justify-self: start;
+  margin-top: 0.25rem;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--roast);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.quiz-back:hover {
+  color: var(--red);
+}
+
+.quiz-back:focus-visible {
+  border-radius: 0.25rem;
+}
+
+.quiz-result h3 {
+  color: var(--red);
+}
+
+.quiz-result .quiz-who {
+  margin-top: -0.2rem;
+  font-size: 1.3rem;
+}
+
+.quiz-recipe {
+  font-size: var(--step-1);
+  line-height: 1.4;
+}
+
+.quiz-pack {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  margin-top: 0.5rem;
+  padding-top: 1.1rem;
+  border-top: 1.5px dashed rgb(35 17 10 / 0.3);
+}
+
+.quiz-pack p {
+  color: var(--roast);
+}
+
+.quiz-pack strong {
+  color: var(--espresso);
+}
+
+/* ---------- menu ---------- */
+
+.menu {
+  background: var(--espresso);
+  color: var(--cream);
+  padding: clamp(4rem, 12vh, 8rem) var(--gutter);
+}
+
+.menu > * {
+  max-width: 82rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.menu-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2rem, 5vh, 3.5rem);
+}
+
+.menu-head h2 {
+  font-size: var(--step-3);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.menu-head p {
+  color: var(--crema);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) 3.5rem minmax(0, 1.4fr);
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid rgb(236 196 146 / 0.25);
+}
+
+.menu-list li:last-child {
+  border-bottom: 1px solid rgb(236 196 146 / 0.25);
+}
+
+.menu-name {
+  font-size: var(--step-2);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.menu-who {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1.1rem;
+  width: max-content;
+}
+
+.menu-recipe {
+  color: var(--crema);
+  max-width: 40ch;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-self: center;
+}
+
+.dots i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+/* ---------- closer: sits on the splash shot's own backdrop ---------- */
+
+.closer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: min(100svh, 62rem);
+  background: linear-gradient(180deg, #200c05 0%, #37170b 20%, #6b3216 42%, #a05425 58%, #cc965d 74%, #efd9ba 100%);
+  color: var(--cream);
+}
+
+.closer-text {
+  align-self: start;
+  padding: clamp(4rem, 14vh, 9rem) var(--gutter);
+}
+
+.closer h2 span {
+  display: block;
+}
+
+.closer h2 {
+  font-size: var(--step-4);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.closer-text > p:first-of-type {
+  margin: 1.5rem 0 2.25rem;
+  font-size: var(--step-1);
+  max-width: 28ch;
+  color: var(--crema);
+}
+
+.closer-shot {
+  margin: 0;
+  overflow: hidden;
+  /* melt the photo's edge into the matching gradient behind the text */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 22%);
+}
+
+.closer-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+/* the two packs, priced, inside the closer */
+.packs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 30rem;
+  border-top: 1px solid rgb(236 196 146 / 0.35);
+}
+
+.packs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgb(236 196 146 / 0.35);
+}
+
+.pack-name {
+  font-size: var(--step-1);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.pack-name small {
+  display: block;
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--crema);
+}
+
+.pack-price {
+  font-size: var(--step-1);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.packs .btn {
+  min-height: 2.75rem;
+  padding: 0 1.3rem;
+}
+
+.closer .closer-note {
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+  color: var(--milk);
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+  padding: 2.5rem var(--gutter);
+  font-size: var(--step--1);
+  color: var(--roast);
+}
+
+.footer-logo img {
+  width: 7rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-links a {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.footer-links a:hover {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.footer-note {
+  grid-column: 1 / -1;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 960px) {
+  .label-card .label-note {
+    position: static;
+    width: auto;
+    margin-top: 0.6rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .maths,
+  .how,
+  .quiz-inner,
+  .story-inner,
+  .bottle,
+  .closer {
+    grid-template-columns: 1fr;
+  }
+
+  .receipt {
+    margin-bottom: 4rem;
+  }
+
+  .receipt .receipt-note {
+    right: 0;
+    font-size: 1.3rem;
+  }
+
+  /* the photo is too small to write on: the notes drop below it */
+  .how-shot {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .how-shot img {
+    margin-bottom: 0.4rem;
+  }
+
+  .scribble {
+    position: static;
+  }
+
+  .s-glass .note,
+  .s-cap .note {
+    max-width: none;
+    white-space: normal;
+  }
+
+  .scribble .arrow {
+    display: none;
+  }
+
+  .scribble .note {
+    padding: 0;
+    font-size: 1.3rem;
+    background: none;
+    box-shadow: none;
+  }
+
+  .story-photos {
+    position: static;
+    max-width: 22rem;
+  }
+
+  .sticker {
+    right: 0;
+    width: 6.25rem;
+  }
+
+  .sticker strong {
+    font-size: 1.5rem;
+  }
+
+  .bottle-shot {
+    max-width: 22rem;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-links {
+    justify-content: flex-start;
+  }
+
+  .closer {
+    background: linear-gradient(180deg, #200c05 0%, #2a1108 100%);
+  }
+
+  .closer-shot {
+    max-height: 80svh;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 18%);
+  }
+
+  .menu-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .menu-list .dots {
+    justify-self: end;
+  }
+
+  .menu-recipe {
+    grid-column: 1 / -1;
+  }
+
+  .nav a {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .nav .nav-extra {
+    display: none;
+  }
+
+  .sticky-buy {
+    left: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .sticky-buy p {
+    flex: 1;
+  }
+
+  .sticky-buy-more {
+    display: none;
+  }
+
+  .pour-again {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .quiz-step,
+  .quiz-result {
+    animation: none;
+  }
+
+  .hero-copy,
+  .is-built .hero-copy {
+    transform: translate(-50%, 0);
+    transition: none;
+  }
+
+  .pour-again {
+    display: none;
+  }
+
+  .sticky-buy,
+  .sticky-buy.is-shown {
+    transition: none;
+  }
+}

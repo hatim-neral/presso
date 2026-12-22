@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- The link-preview card (1200 x 630). Rebuild with: node brand/og/build-og.mjs -->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'Familjen'; src: url('../../node_modules/@fontsource-variable/familjen-grotesk/files/familjen-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; }
+  @font-face { font-family: 'Kalam'; src: url('../../node_modules/@fontsource/kalam/files/kalam-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    position: relative; overflow: hidden; font-family: 'Familjen'; color: #23110a;
+    background: #fbf0dc url('../../public/img/topo-roast.svg') center / cover;
+  }
+  body::before { content: ''; position: absolute; inset: 0; background: rgb(251 240 220 / 0.86); }
+  .text { position: absolute; left: 72px; top: 92px; width: 640px; }
+  .logo { width: 520px; display: block; }
+  h1 { margin-top: 44px; font-size: 50px; line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
+  .note { margin-top: 26px; font-family: 'Kalam'; font-weight: 700; font-size: 34px; color: #2448a8; transform: rotate(-3deg); transform-origin: left; }
+  .bottle {
+    position: absolute; right: 70px; top: 40px; width: 330px; height: 560px;
+    background: #eee3d2 url('../../public/img/packshot-800.webp') center 35% / cover;
+    border-radius: 165px 165px 16px 16px / 60px 60px 16px 16px;
+    box-shadow: 0 20px 40px rgb(35 17 10 / 0.18);
+  }
+  .sticker {
+    position: absolute; right: 340px; top: 360px; width: 150px; height: 150px; border-radius: 50%;
+    background: #d8261e; color: #fff9f0; display: grid; place-content: center; text-align: center;
+    transform: rotate(-12deg); box-shadow: 0 8px 18px rgb(35 17 10 / 0.25); line-height: 1.05;
+  }
+  .sticker b { font-size: 40px; letter-spacing: -0.03em; }
+  .sticker span { font-size: 17px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <img class="logo" src="../../public/img/presso-wordmark.png" alt="" />
+    <h1>Real espresso from Chikmagalur, already brewed.</h1>
+    <p class="note">pour 10 ml, top it up, done.</p>
+  </div>
+  <div class="bottle"></div>
+  <div class="sticker"><b>₹599</b><span>25–30 drinks</span></div>
+</body>
+</html>
