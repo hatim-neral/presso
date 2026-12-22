@@ -1470,7 +1470,7 @@ a {
   /* the photo is too small to write on: the notes drop below it */
   .how-shot {
     display: grid;
-    gap: 0.6rem;
+    gap: 1.1rem;
   }
 
   .how-shot img {
@@ -1496,6 +1496,8 @@ a {
     font-size: 1.3rem;
     background: none;
     box-shadow: none;
+    /* stacked lines: a lighter tilt, so neighbouring notes don't run into each other */
+    transform: rotate(calc(var(--tilt, -3deg) * 0.4));
   }
 
   .story-photos {
