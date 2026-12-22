@@ -1,10 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { Glass } from './glass/Glass'
-import { HeroCanvas } from './hero/Hero'
-import { logoLayout } from './hero/layout'
-import { DRINKS_PER_BOTTLE } from './shop/catalog'
+import { useEffect, useRef, useState } from 'react'
+import { createLatte, type Latte } from './hero/latte'
+import { PACKS, DRINKS_PER_BOTTLE, rupees } from './shop/catalog'
 import { MenuButton, NavLinks, SiteFooter } from './site/Chrome'
-import { Note } from './site/Hand'
 import { Packs } from './site/sections'
 import { StickyBuy } from './site/StickyBuy'
 
@@ -35,70 +32,81 @@ const DOORS = [
   },
 ]
 
-function useLogoVars(ref: React.RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const set = () => {
-      const { logoW, logoH, cy } = logoLayout(el.clientWidth, el.clientHeight)
-      el.style.setProperty('--logo-w', `${logoW}px`)
-      el.style.setProperty('--logo-h', `${logoH}px`)
-      el.style.setProperty('--logo-cy', `${cy}px`)
-    }
-    set()
-    const ro = new ResizeObserver(set)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [ref])
-}
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const coarse = () => window.matchMedia('(pointer: coarse)').matches
 
 export default function App() {
   const heroRef = useRef<HTMLElement>(null)
-  const [built, setBuilt] = useState(false)
-  const [runId, setRunId] = useState(0)
-  useLogoVars(heroRef)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const latte = useRef<Latte | null>(null)
+  const [fallback, setFallback] = useState(false)
+  const [stirred, setStirred] = useState(false)
+  const [touch] = useState(coarse)
 
-  const onBuilt = useCallback(() => setBuilt(true), [])
-  const pourAgain = () => {
-    setBuilt(false)
-    setRunId((n) => n + 1)
-  }
+  useEffect(() => {
+    const l = createLatte(canvasRef.current!, `${B}img/presso-wordmark.png`, { reduced: reducedMotion() })
+    if (!l) {
+      setFallback(true)
+      return
+    }
+    latte.current = l
+    l.onFirstStir(() => setStirred(true))
+    // only run the cup while it can be seen
+    let onScreen = true
+    const sync = () => l.setActive(onScreen && !document.hidden)
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting
+      sync()
+    })
+    io.observe(heroRef.current!)
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      io.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+      l.destroy()
+      latte.current = null
+    }
+  }, [])
 
   return (
     <>
-      <header ref={heroRef} className={`hero${built ? ' is-built' : ''}`}>
-        <HeroCanvas runId={runId} onBuilt={onBuilt} heroRef={heroRef} />
+      <header ref={heroRef} className={`cup${fallback ? ' is-flat' : ''}`}>
+        <canvas ref={canvasRef} className="cup-canvas" aria-hidden="true" />
+        {fallback && (
+          <div className="cup-fallback">
+            <img src={`${B}img/presso-wordmark.png`} alt="" width={2100} height={451} />
+          </div>
+        )}
 
-        <Glass as="nav" className="nav" aria-label="Main">
-          <NavLinks className="nav-link" />
-          <MenuButton className="nav-menu" />
-          <a href={`${B}checkout/`} className="nav-buy">
-            Get a bottle
+        <nav className="cup-nav" aria-label="Main">
+          <div className="cup-links">
+            <NavLinks className="nav-link" />
+            <MenuButton className="nav-menu" />
+          </div>
+          <a className="cup-buy" href={`${B}checkout/`}>
+            Get a bottle <span>{rupees(PACKS.single.price)}</span>
           </a>
-        </Glass>
+        </nav>
 
         <h1 className="visually-hidden">PRESSO, espresso concentrate from the hills of Chikmagalur</h1>
 
-        <div className="hero-copy">
-          <p className="hero-line">Real espresso from Chikmagalur, already brewed. Pour 10&nbsp;ml, top it up, done.</p>
-          <div className="hero-actions">
-            <a className="btn btn-red" href={`${B}checkout/`}>
-              Get a bottle
-            </a>
-            <a className="btn btn-quiet" href={`${B}recipes/#find`}>
-              Find your coffee
-            </a>
-          </div>
-          <Note className="hero-note" tilt={-2}>
-            first order comes with the jigger, on us
-          </Note>
+        {!fallback && (
+          <p className={`cup-hint${stirred ? ' is-gone' : ''}`} aria-hidden="true">
+            {touch ? 'Swipe through the coffee' : 'Move through the coffee'}
+          </p>
+        )}
+
+        <div className="cup-foot">
+          <p className="cup-line">
+            Espresso concentrate from the hills of Chikmagalur. Pour 10&nbsp;ml, top it up with milk, and it looks like this.
+          </p>
+          {!fallback && (
+            <button type="button" className="cup-again" onClick={() => latte.current?.pourAgain()}>
+              Pour again
+            </button>
+          )}
         </div>
-
-        <Glass as="button" type="button" className="pour-again" onClick={pourAgain} glass={{ tint: 0.12 }}>
-          Pour again
-        </Glass>
       </header>
-
       <main>
         <section className="doors" aria-labelledby="doors-title">
           <h2 id="doors-title" className="visually-hidden">

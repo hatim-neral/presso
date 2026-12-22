@@ -1,6 +1,6 @@
 # PRESSO landing page
 
-Vite + React + react-three-fiber. The hero opens on a moving espresso gradient that gathers into the PRESSO wordmark. Below it the page runs problem → solution → the bottle → drinks → closer, using three product photos generated with Gemini (prompts in `brand/GEMINI-PROMPTS.md`, originals in `brand/shots/`, web crops in `public/img/`).
+Vite + React. The home page opens on a cup seen from above: the PRESSO mark poured in milk on espresso, which visitors stir with the mouse or a finger. Below it the page runs problem → solution → the bottle → drinks → closer, using three product photos generated with Gemini (prompts in `brand/GEMINI-PROMPTS.md`, originals in `brand/shots/`, web crops in `public/img/`).
 
 ```
 npm install
@@ -8,17 +8,13 @@ npm run dev      # http://localhost:5173
 npm run build    # static site in dist/
 ```
 
-Dev-only: add `?p=0.5` to the URL to freeze the hero build at any point from 0 to 1, which is handy for reviewing stills.
-
 ## How the hero works
 
-1. **shadergradient** (`@shadergradient/react`) renders the coffee gradient into an offscreen buffer, through a react-three-fiber portal (`src/hero/Hero.tsx`).
-2. A full-screen shader (`src/hero/logoShader.ts`) reads that buffer together with a baked field of the logo (`public/img/logo-field.png`). Cream closes in from the edges along the logo's distance field. The gradient pools into the letters with a crema rim. Then PRESSO red floods each letter from its rim inwards, and liquid-logo's stripe sheen leaves glints moving across the mark. Hovering with a mouse lets the espresso show through the letters again.
-3. **liquid-glass-js** (`src/glass/liquidGlass.ts`) draws the nav and the "Pour again" button. The original takes one html2canvas snapshot of the page, which can't see WebGL. This port samples a live, downscaled copy of the hero each frame instead.
+`src/hero/latte.ts` is a small stable-fluids solver in plain WebGL2, with no libraries. On load it pours the wordmark (`public/img/presso-wordmark.png`, read as a mask) into the milk layer over 1.6 seconds, so the mark blooms from crema to white. Moving the mouse stirs the coffee, holding the button pours more milk, and a finger swipe stirs it while the page still scrolls. "Pour again" clears the cup and pours the mark again. After a few seconds without input, gentle currents keep the surface moving. The display shader draws the crema mottle, microfoam, a glossy sheen on the milk edges, and the shadow at the cup's rim. If WebGL2 or half-float render targets aren't available, the hero shows the plain wordmark on a brown gradient. With reduced motion turned on, the mark appears at once and there are no idle currents.
 
-The page skips straight to the finished mark when the visitor has reduced motion turned on. Without WebGL it shows the plain wordmark image.
+Tuning lives at the top of each step in `latte.ts`: curl (12) for swirliness, velocity dissipation (1.6) for how thick the coffee feels, and the force per input type.
 
-`brand/` holds the source logo and bottle image. To rebuild the field from a new logo: `python brand/bake_logo_field.py brand/presso-logo-source.png public/img` (needs numpy, scipy and Pillow).
+The earlier hero (the gradient that gathers into the logo, `src/hero/Hero.tsx`) and the liquid-glass menu (`src/glass/`) are still in the repo but no longer used.
 
 ## Bottle label (sticker)
 
