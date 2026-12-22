@@ -12,6 +12,8 @@ npm run build    # static site in dist/
 
 `src/hero/latte.ts` is a small stable-fluids solver in plain WebGL2, with no libraries. On load it pours the wordmark (`public/img/presso-wordmark.png`, read as a mask) into the milk layer over 1.6 seconds, so the mark blooms from crema to white. Moving the mouse stirs the coffee, holding the button pours more milk, and a finger swipe stirs it while the page still scrolls. "Pour again" clears the cup and pours the mark again. After a few seconds without input, gentle currents keep the surface moving. The display shader draws the crema mottle, microfoam, a glossy sheen on the milk edges, and the shadow at the cup's rim. If WebGL2 or half-float render targets aren't available, the hero shows the plain wordmark on a brown gradient. With reduced motion turned on, the mark appears at once and there are no idle currents.
 
+On a tall screen (a phone) `placeLogo` puts the coffee in a cup and saucer seen from above, drawn by the display shader (`inCup`); the cup's wall also holds the fluid in. After about two seconds without input the milk settles back into the mark (`HEAL`). On phones, tilting sloshes the milk downhill (`TILT`); iPhones ask for motion access the first time someone touches the coffee.
+
 Tuning lives at the top of each step in `latte.ts`: curl (12) for swirliness, velocity dissipation (1.6) for how thick the coffee feels, and the force per input type.
 
 The earlier hero (the gradient that gathers into the logo, `src/hero/Hero.tsx`) and the liquid-glass menu (`src/glass/`) are still in the repo but no longer used.
@@ -67,6 +69,10 @@ npm run pack    # label, box and seal together
 - Type: Bagel Fat One (SIL OFL, `@fontsource/bagel-fat-one`) for display, matching the wordmark; Familjen Grotesk for text; Kalam only where the founders speak.
 - Page titles: `src/site/PourTitle.tsx` draws the title onto a canvas and pours it with the same fluid as the home hero. Screen readers get a real `h1`; without WebGL2 it shows as plain type.
 - Recipes are drawn to scale in `src/site/DrinkGlass.tsx` from the layers in `src/home/drinks.ts` (ml per layer, vessel, ice, orange), so changing a recipe changes the glass.
+
+- Moving between pages, the screen fills with coffee and drains onto the next page (`src/site/pourNav.ts`, plus a one-line script in each HTML `<head>` so the new page doesn't flash first). Off with reduced motion.
+- The footer wordmark starts as an empty outline and fills with red, wave and all, as you reach the bottom of the page (`useFill` in `src/site/Chrome.tsx`). The big words on the home page fill with crema on hover, or as they cross the middle of a phone screen.
+- Recipe glasses pour themselves when they scroll into view; tapping one pours it again.
 
 ## Pages
 
