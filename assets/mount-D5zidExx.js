@@ -1,0 +1,1 @@
+import{b as e,i as t,x as n}from"./Chrome-n3kEl5sZ.js";var r=n(),i=e(),a=t();function o(e){i.createRoot(document.getElementById(`root`)).render(a.jsx(r.StrictMode,{children:a.jsx(e,{})}))}export{o as t};
