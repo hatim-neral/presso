@@ -164,7 +164,7 @@ const GROUPS: { title: string; items: { q: string; a: ReactNode }[] }[] = [
         a: (
           <p>
             Send us a photo within <Ph>[48 hours]</Ph> of delivery and we&rsquo;ll replace it or refund you. The details are in
-            our <a href="/policies/#refunds">refund policy</a>.
+            our <a href={`${import.meta.env.BASE_URL}policies/#refunds`}>refund policy</a>.
           </p>
         ),
       },
@@ -201,7 +201,7 @@ export default function Faq() {
         ))}
         <div className="page-cta">
           <p>Still wondering? Try a bottle.</p>
-          <a className="btn btn-red" href="/checkout/">
+          <a className="btn btn-red" href={`${import.meta.env.BASE_URL}checkout/`}>
             Get a bottle
           </a>
         </div>

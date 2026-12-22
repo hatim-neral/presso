@@ -69,3 +69,13 @@ Both from Wikimedia Commons and credited under the photos on the home page, as t
 - Subscription discount and delivery frequencies: `SUBSCRIBE_DISCOUNT` and `FREQUENCIES` in `src/shop/catalog.ts`. The 10% discount is a placeholder.
 - The café calculator is `src/home/CafeMaths.tsx`. It starts at `CAFE_CUP` (₹280) and five coffees a week.
 - Link preview: `public/og.png`, designed in `brand/og/og.html`. Rebuild it with `node brand/og/build-og.mjs` after changing the price, because the ₹599 sticker is part of the image. The preview tags use `VITE_SITE_URL` from `.env`. Set it to the real domain before going live.
+
+## Publishing (GitHub Pages)
+
+The site is live at https://hatim-neral.github.io/presso/. To publish changes, commit them and run:
+
+```sh
+npm run deploy
+```
+
+This builds the site with base `/presso/` (every in-site link and image uses `import.meta.env.BASE_URL`, so the same code works locally at `/`) and pushes the `dist` folder to the `gh-pages` branch, which GitHub Pages serves. If the site later moves to its own domain, set `VITE_BASE=/` and `VITE_SITE_URL` to that domain in `scripts/deploy-pages.sh`.

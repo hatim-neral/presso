@@ -140,7 +140,7 @@ export default function Checkout() {
                 {(Object.keys(PACKS) as PackId[]).map((p) => (
                   <label key={p} className={`pack-option${pack === p ? ' is-on' : ''}`}>
                     <input type="radio" name="pack" value={p} checked={pack === p} onChange={() => setPack(p)} />
-                    <img src="/img/packshot-800.webp" alt="" width={800} height={1253} />
+                    <img src={`${import.meta.env.BASE_URL}img/packshot-800.webp`} alt="" width={800} height={1253} />
                     <span className="pack-option-text">
                       <strong>{PACKS[p].name}</strong>
                       {p === 'triple' ? (
@@ -309,7 +309,7 @@ export default function Checkout() {
               </p>
             )}
             <p className="summary-links">
-              <a href="/policies/#shipping">Shipping</a> and <a href="/policies/#refunds">refund</a> policies.
+              <a href={`${import.meta.env.BASE_URL}policies/#shipping`}>Shipping</a> and <a href={`${import.meta.env.BASE_URL}policies/#refunds`}>refund</a> policies.
             </p>
           </aside>
         </form>

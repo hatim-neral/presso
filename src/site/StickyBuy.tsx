@@ -32,7 +32,7 @@ export function StickyBuy({ heroRef }: { heroRef: RefObject<HTMLElement | null> 
 
   return (
     <div className={`sticky-buy${shown ? ' is-shown' : ''}`} aria-hidden={!shown}>
-      <img src="/img/packshot-800.webp" alt="" width={800} height={1253} />
+      <img src={`${import.meta.env.BASE_URL}img/packshot-800.webp`} alt="" width={800} height={1253} />
       <p>
         <strong>PRESSO</strong>
         <span>
@@ -40,7 +40,7 @@ export function StickyBuy({ heroRef }: { heroRef: RefObject<HTMLElement | null> 
           <span className="sticky-buy-more">, free jigger on your first order</span>
         </span>
       </p>
-      <a className="btn btn-red" href="/checkout/" tabIndex={shown ? 0 : -1}>
+      <a className="btn btn-red" href={`${import.meta.env.BASE_URL}checkout/`} tabIndex={shown ? 0 : -1}>
         Get a bottle
       </a>
     </div>

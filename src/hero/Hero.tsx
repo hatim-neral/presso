@@ -26,7 +26,7 @@ type SceneProps = {
 
 function Scene({ runId, pointer, onBuilt }: SceneProps) {
   const { gl, size, viewport, scene, camera } = useThree()
-  const field = useLoader(THREE.TextureLoader, '/img/logo-field.png')
+  const field = useLoader(THREE.TextureLoader, `${import.meta.env.BASE_URL}img/logo-field.png`)
   const reduced = useMemo(() => prefersReducedMotion(), [])
 
   const gradScene = useMemo(() => new THREE.Scene(), [])
@@ -214,7 +214,7 @@ export function HeroCanvas({ runId, onBuilt, heroRef }: HeroCanvasProps) {
   if (!webgl) {
     return (
       <div className="hero-fallback" aria-hidden="true">
-        <img src="/img/presso-wordmark.png" alt="" />
+        <img src={`${import.meta.env.BASE_URL}img/presso-wordmark.png`} alt="" />
       </div>
     )
   }

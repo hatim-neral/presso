@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "label": "node label/build-label.mjs"
+    "label": "node label/build-label.mjs",
+    "deploy": "sh scripts/deploy-pages.sh"
   },
   "dependencies": {
     "@fontsource-variable/familjen-grotesk": "^5.3.1",

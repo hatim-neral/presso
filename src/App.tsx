@@ -47,7 +47,7 @@ function RoastScale({ level }: { level: number }) {
 }
 
 /** a buy button with a different nudge each time it appears */
-function BuyLine({ href = '/checkout/', label = 'Get a bottle', children }: { href?: string; label?: string; children: ReactNode }) {
+function BuyLine({ href = `${import.meta.env.BASE_URL}checkout/`, label = 'Get a bottle', children }: { href?: string; label?: string; children: ReactNode }) {
   return (
     <div className="buy-line">
       <a className="btn btn-red" href={href}>
@@ -97,7 +97,7 @@ export default function App() {
           <a href="#story" className="nav-extra">
             Our story
           </a>
-          <a href="/checkout/" className="nav-buy">
+          <a href={`${import.meta.env.BASE_URL}checkout/`} className="nav-buy">
             Get a bottle
           </a>
         </Glass>
@@ -107,7 +107,7 @@ export default function App() {
         <div className="hero-copy">
           <p className="hero-line">Real espresso from Chikmagalur, already brewed. Pour 10&nbsp;ml, top it up, done.</p>
           <div className="hero-actions">
-            <a className="btn btn-red" href="/checkout/">
+            <a className="btn btn-red" href={`${import.meta.env.BASE_URL}checkout/`}>
               Get a bottle
             </a>
             <a className="btn btn-quiet" href="#find">
@@ -144,8 +144,8 @@ export default function App() {
         <section id="how" className="how" aria-labelledby="how-title">
           <figure className="how-shot">
             <img
-              src="/img/pour-1400.webp"
-              srcSet="/img/pour-800.webp 800w, /img/pour-1400.webp 1400w"
+              src={`${import.meta.env.BASE_URL}img/pour-1400.webp`}
+              srcSet={`${import.meta.env.BASE_URL}img/pour-800.webp 800w, ${import.meta.env.BASE_URL}img/pour-1400.webp 1400w`}
               sizes="(max-width: 760px) 100vw, 58vw"
               alt="PRESSO being poured from the bottle into a steel jigger etched with the PRESSO mark, above a glass of iced milk"
               width={1400}
@@ -189,7 +189,7 @@ export default function App() {
             </ol>
             <BuyLine>
               {rupees(PACKS.single.price)} a bottle. That&rsquo;s {DRINKS_PER_BOTTLE} drinks, so about a month of one a day. Or{' '}
-              <a href="/checkout/?pack=single&plan=monthly">get one every month</a> for {rupees(subPrice('single'))}.
+              <a href={`${import.meta.env.BASE_URL}checkout/?pack=single&plan=monthly`}>get one every month</a> for {rupees(subPrice('single'))}.
             </BuyLine>
           </div>
         </section>
@@ -200,8 +200,8 @@ export default function App() {
             <div className="story-photos">
               <figure className="taped t1">
                 <img
-                  src="/img/hills-900.webp"
-                  srcSet="/img/hills-900.webp 900w, /img/hills-1800.webp 1800w"
+                  src={`${import.meta.env.BASE_URL}img/hills-900.webp`}
+                  srcSet={`${import.meta.env.BASE_URL}img/hills-900.webp 900w, ${import.meta.env.BASE_URL}img/hills-1800.webp 1800w`}
                   sizes="(max-width: 760px) 80vw, 30vw"
                   alt="Forested hills of shade-grown coffee in Chikmagalur"
                   width={900}
@@ -211,7 +211,7 @@ export default function App() {
               </figure>
               <figure className="taped t2">
                 <img
-                  src="/img/cherries-700.webp"
+                  src={`${import.meta.env.BASE_URL}img/cherries-700.webp`}
                   alt="Ripe red coffee cherries on a branch at a Chikmagalur estate"
                   width={700}
                   height={953}
@@ -278,15 +278,15 @@ export default function App() {
         <section id="bottle" className="bottle" aria-labelledby="bottle-title">
           <figure className="bottle-shot">
             <img
-              src="/img/packshot-1400.webp"
-              srcSet="/img/packshot-800.webp 800w, /img/packshot-1400.webp 1400w"
+              src={`${import.meta.env.BASE_URL}img/packshot-1400.webp`}
+              srcSet={`${import.meta.env.BASE_URL}img/packshot-800.webp 800w, ${import.meta.env.BASE_URL}img/packshot-1400.webp 1400w`}
               sizes="(max-width: 760px) 92vw, 40vw"
               alt="A 300 ml clear glass bottle of PRESSO espresso concentrate with a gold cap and a brown topographic label"
               width={1400}
               height={2193}
               loading="lazy"
             />
-            <a className="sticker" href="/checkout/" aria-label={`Buy a bottle for ${rupees(PACKS.single.price)}`}>
+            <a className="sticker" href={`${import.meta.env.BASE_URL}checkout/`} aria-label={`Buy a bottle for ${rupees(PACKS.single.price)}`}>
               <strong>{rupees(PACKS.single.price)}</strong>
               <span>{DRINKS_PER_BOTTLE} drinks</span>
             </a>
@@ -341,7 +341,7 @@ export default function App() {
               The steel jigger has a {SMALL}&nbsp;ml side and a {BIG}&nbsp;ml side, with our mark laser-etched in black. Your first
               one comes free.
             </p>
-            <BuyLine href="/checkout/?pack=triple" label="Get three">
+            <BuyLine href={`${import.meta.env.BASE_URL}checkout/?pack=triple`} label="Get three">
               Sharing with flatmates? Three bottles for {rupees(PACKS.triple.price)}, that&rsquo;s{' '}
               {rupees(perBottle('triple'))} each.
             </BuyLine>
@@ -374,7 +374,7 @@ export default function App() {
             ))}
           </ul>
           <div className="buy-line buy-line-dark">
-            <a className="btn btn-red" href="/checkout/">
+            <a className="btn btn-red" href={`${import.meta.env.BASE_URL}checkout/`}>
               Make your first one
             </a>
             <p>Under {rupees(perDrinkCeiling('single'))} a drink, whichever one you pick.</p>
@@ -393,7 +393,7 @@ export default function App() {
               <li>
                 <span className="pack-name">{PACKS.single.name}</span>
                 <span className="pack-price">{rupees(PACKS.single.price)}</span>
-                <a className="btn btn-cream" href="/checkout/?pack=single" aria-label={`Buy ${PACKS.single.name}`}>
+                <a className="btn btn-cream" href={`${import.meta.env.BASE_URL}checkout/?pack=single`} aria-label={`Buy ${PACKS.single.name}`}>
                   Buy
                 </a>
               </li>
@@ -405,7 +405,7 @@ export default function App() {
                   </small>
                 </span>
                 <span className="pack-price">{rupees(PACKS.triple.price)}</span>
-                <a className="btn btn-cream" href="/checkout/?pack=triple" aria-label={`Buy ${PACKS.triple.name}`}>
+                <a className="btn btn-cream" href={`${import.meta.env.BASE_URL}checkout/?pack=triple`} aria-label={`Buy ${PACKS.triple.name}`}>
                   Buy
                 </a>
               </li>
@@ -415,7 +415,7 @@ export default function App() {
                   <small>1 bottle, pause or cancel any time</small>
                 </span>
                 <span className="pack-price">{rupees(subPrice('single'))}</span>
-                <a className="btn btn-cream" href="/checkout/?pack=single&plan=monthly" aria-label="Subscribe to a bottle every month">
+                <a className="btn btn-cream" href={`${import.meta.env.BASE_URL}checkout/?pack=single&plan=monthly`} aria-label="Subscribe to a bottle every month">
                   Subscribe
                 </a>
               </li>
@@ -426,8 +426,8 @@ export default function App() {
           </div>
           <figure className="closer-shot">
             <img
-              src="/img/splash-1400.webp"
-              srcSet="/img/splash-800.webp 800w, /img/splash-1400.webp 1400w"
+              src={`${import.meta.env.BASE_URL}img/splash-1400.webp`}
+              srcSet={`${import.meta.env.BASE_URL}img/splash-800.webp 800w, ${import.meta.env.BASE_URL}img/splash-1400.webp 1400w`}
               sizes="(max-width: 760px) 100vw, 50vw"
               alt="A PRESSO bottle tilted mid-air in front of a splash of espresso"
               width={1400}

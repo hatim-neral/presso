@@ -7,6 +7,8 @@ const page = (p: string) => resolve(import.meta.dirname, p)
 // https://vite.dev/config/
 // One HTML file per page, so the inner pages don't download the hero's WebGL code.
 export default defineConfig({
+  // '/' locally; the GitHub Pages workflow sets VITE_BASE=/presso/ because the site lives in that folder
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react()],
   build: {
     rolldownOptions: {

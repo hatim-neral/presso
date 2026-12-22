@@ -135,7 +135,7 @@ export function CoffeeQuiz() {
                       </>
                     )}
                   </p>
-                  <a className="btn btn-red" href={`/checkout/?pack=${pack}`}>
+                  <a className="btn btn-red" href={`${import.meta.env.BASE_URL}checkout/?pack=${pack}`}>
                     Get {PACKS[pack].name}
                   </a>
                 </div>
