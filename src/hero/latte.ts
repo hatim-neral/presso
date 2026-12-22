@@ -5,10 +5,6 @@
  */
 
 const INJECT_SECONDS = 1.6
-/** how hard a degree of tilt pushes the milk */
-const TILT = 2.4
-/** how fast the milk settles back into the mark, per second, once the cup is left alone */
-const HEAL = 0.55
 
 const VS = `#version 300 es
 precision highp float;
@@ -93,33 +89,11 @@ void main() {
 }`,
   gradient: `${head}
 uniform sampler2D uPressure, uVelocity;
-uniform vec4 wall; // the cup's inside: centre (uv), radius (in heights), aspect. radius 0: no cup
 void main() {
   float L = texture(uPressure, vL).x, R = texture(uPressure, vR).x;
   float T = texture(uPressure, vT).x, B = texture(uPressure, vB).x;
   vec2 v = texture(uVelocity, vUv).xy - vec2(R - L, T - B);
-  if (wall.z > 0.0) v *= 1.0 - smoothstep(wall.z * 0.96, wall.z, length((vUv - wall.xy) * vec2(wall.w, 1.0)));
   o = vec4(v, 0.0, 1.0);
-}`,
-  // milk is heavier than crema: tilt the phone and it slides downhill
-  tilt: `${head}
-uniform sampler2D uVelocity, uDye;
-uniform vec2 g;
-uniform float dt;
-void main() {
-  vec2 v = texture(uVelocity, vUv).xy + g * clamp(texture(uDye, vUv).r, 0.0, 1.0) * dt;
-  o = vec4(v, 0.0, 1.0);
-}`,
-  // left alone, the milk settles back into the mark
-  heal: `${head}
-uniform sampler2D uTarget, uLogo;
-uniform vec4 rect;
-uniform float k;
-void main() {
-  vec2 lp = (vUv - rect.xy) / rect.zw;
-  float a = 0.0;
-  if (lp.x >= 0.0 && lp.x <= 1.0 && lp.y >= 0.0 && lp.y <= 1.0) a = texture(uLogo, vec2(lp.x, 1.0 - lp.y)).a;
-  o = vec4(mix(texture(uTarget, vUv).r, a, k), 0.0, 0.0, 1.0);
 }`,
   scale: `${head}
 uniform sampler2D uTarget;
@@ -139,7 +113,6 @@ void main() {
 uniform sampler2D uDye;
 uniform vec2 dyeTexel, res;
 uniform float time;
-uniform vec3 cup; // centre and rim radius, in drawing-buffer px. radius 0: the coffee fills the screen
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -161,59 +134,6 @@ vec3 ramp(float d, vec3 base) {
   c = mix(c, vec3(0.85, 0.70, 0.52), smoothstep(0.4, 0.76, d));
   c = mix(c, vec3(0.975, 0.945, 0.885), smoothstep(0.7, 1.0, d));
   return c;
-}
-
-// a stoneware cup and saucer seen from above, on a dark table. light from the top left.
-const float LIQ = 0.86;   // the coffee's edge, as a share of the rim radius
-vec3 inCup(vec3 coffee) {
-  vec2 p = gl_FragCoord.xy - cup.xy;
-  float R = cup.z;
-  float s = length(p) / R;
-  float aa = 1.5 / R;
-  vec2 dir = p / max(length(p), 1e-3);
-  float lit = dot(dir, normalize(vec2(-0.6, 0.8)));   // +1 on the side facing the light
-
-  // the table: the page's espresso dark, with the saucer's shadow falling down and right
-  vec3 col = vec3(0.07, 0.03, 0.018) * (0.9 + 0.2 * noise(gl_FragCoord.xy / R * vec2(1.5, 24.0)));
-  col *= 1.0 - 0.6 * smoothstep(1.66, 1.36, length(p / R - vec2(0.07, -0.1)));
-
-  // stoneware: warm white, a few iron specks
-  vec3 clay = vec3(0.92, 0.875, 0.8);
-  vec2 sc = p / (R * 0.03);
-  vec2 cell = floor(sc);
-  vec2 spot = cell + 0.2 + 0.6 * vec2(hash(cell), hash(cell + 7.1));
-  float speck = step(0.8, hash(cell + 3.3)) * smoothstep(0.09, 0.04, length(sc - spot));
-  clay *= 1.0 - 0.3 * speck;
-  clay *= 0.97 + 0.06 * noise(p / R * 30.0);
-
-  // the saucer: a flat well, a slope rising outward, a rounded lip
-  float well = 1.0 - smoothstep(1.1, 1.18, s);
-  float slope = smoothstep(1.1, 1.18, s) * (1.0 - smoothstep(1.34, 1.38, s));
-  float lip = smoothstep(1.34, 1.38, s);
-  float sauc = 0.78 * well + (0.8 - 0.16 * lit) * slope + (0.86 + 0.16 * lit) * lip;
-  sauc += 0.35 * pow(max(lit, 0.0), 6.0) * exp(-pow((s - 1.4) / 0.012, 2.0));
-  // the cup's own shadow on the saucer
-  sauc *= 1.0 - 0.5 * smoothstep(1.2, 0.98, length(p / R - vec2(0.05, -0.075)));
-  col = mix(col, clay * sauc, 1.0 - smoothstep(1.44 - aa, 1.44 + aa, s));
-  col *= 1.0 - 0.25 * exp(-pow((s - 1.44) / 0.01, 2.0));
-
-  // the cup: inner wall, then the rounded rim
-  float wallShade = 0.72 - 0.26 * lit;
-  float rimShade = 0.93 + 0.1 * lit;
-  float cupShade = mix(wallShade, rimShade, smoothstep(0.9, 0.935, s));
-  cupShade *= 1.0 - 0.3 * smoothstep(0.975, 1.0, s);
-  cupShade += 0.4 * pow(max(lit, 0.0), 8.0) * exp(-pow((s - 0.958) / 0.011, 2.0));
-  col = mix(col, clay * cupShade, 1.0 - smoothstep(1.0 - aa, 1.0 + aa, s));
-
-  // the coffee: darker crema where it climbs the wall, the wall's shadow on the lit side,
-  // and a bright meniscus on the far side
-  float e = smoothstep(LIQ - 0.2, LIQ, s);
-  coffee *= 1.0 - 0.38 * e * e;
-  coffee *= 1.0 - 0.4 * smoothstep(LIQ - 0.09, LIQ, s) * max(lit, 0.0);
-  coffee += vec3(1.0, 0.93, 0.82) * 0.22 * pow(max(-lit, 0.0), 2.0) * exp(-pow((s - LIQ + 0.006) / 0.005, 2.0));
-  vec2 win = p / R - vec2(-0.32, 0.42);
-  coffee += vec3(1.0, 0.95, 0.88) * 0.05 * exp(-dot(win * vec2(1.0, 2.6), win * vec2(1.0, 2.6)) * 6.0);
-  return mix(col, coffee, 1.0 - smoothstep(LIQ - aa, LIQ + aa, s));
 }
 
 void main() {
@@ -245,21 +165,14 @@ void main() {
   vec3 h = normalize(l + vec3(0.0, 0.0, 1.0));
   col += pow(max(dot(n, h), 0.0), 90.0) * 0.18 * smoothstep(0.002, 0.05, length(n.xy));
 
-  if (cup.z <= 0.0) {
-    // a window's reflection, soft, across the top of the cup
-    vec2 w = (vUv - vec2(0.3, 0.86)) * asp;
-    col += vec3(1.0, 0.95, 0.88) * 0.06 * exp(-dot(w * vec2(1.0, 3.0), w * vec2(1.0, 3.0)) * 3.0);
+  // a window's reflection, soft, across the top of the cup
+  vec2 w = (vUv - vec2(0.3, 0.86)) * asp;
+  col += vec3(1.0, 0.95, 0.88) * 0.06 * exp(-dot(w * vec2(1.0, 3.0), w * vec2(1.0, 3.0)) * 3.0);
 
-    // the cup's edge falls into shadow, deepest top and bottom where the words sit
-    vec2 v = (vUv - 0.5) * asp;
-    col *= 1.0 - 0.45 * smoothstep(0.3, 1.1, length(v));
-    col *= mix(0.5, 1.0, smoothstep(0.0, 0.2, vUv.y)) * mix(0.55, 1.0, smoothstep(1.0, 0.86, vUv.y));
-  } else {
-    // up close the crema is full of tiny bubbles
-    float b = noise(gl_FragCoord.xy / cup.z * 90.0) * noise(gl_FragCoord.xy / cup.z * 47.0 + 3.0);
-    col *= 1.0 - 0.12 * smoothstep(0.2, 0.6, b) * (1.0 - smoothstep(0.3, 0.8, d));
-    col = inCup(col);
-  }
+  // the cup's edge falls into shadow, deepest top and bottom where the words sit
+  vec2 v = (vUv - 0.5) * asp;
+  col *= 1.0 - 0.45 * smoothstep(0.3, 1.1, length(v));
+  col *= mix(0.5, 1.0, smoothstep(0.0, 0.2, vUv.y)) * mix(0.55, 1.0, smoothstep(1.0, 0.86, vUv.y));
 
   // a touch of grain so it reads as a photo, not a gradient
   col += (hash(gl_FragCoord.xy + fract(time) * 100.0) - 0.5) * 0.018;
@@ -273,28 +186,14 @@ type Double = { read: FBO; write: FBO; swap(): void; w: number; h: number }
 
 export type Latte = { pourAgain(): void; destroy(): void; setActive(on: boolean): void; onFirstStir(cb: () => void): void }
 
-/**
- * Where the milk mark sits: its width and the height of its centre, in css px, for a canvas this size.
- * With `cup`, the coffee is drawn in a cup and saucer (centre and rim radius, css px) instead of filling the canvas.
- */
-export type Place = (w: number, h: number, aspect: number) => { lw: number; cy: number; cup?: { cx: number; cy: number; r: number } }
+/** where the milk mark sits: its width and the height of its centre, in css px, for a cup this size */
+export type Place = (w: number, h: number, aspect: number) => { lw: number; cy: number }
 
-/** the coffee's edge, as a share of the cup's rim radius (LIQ in the shader) */
-const LIQ = 0.86
-
-/**
- * The home page's logo. On a wide screen the coffee fills it, the mark big and a little above the middle.
- * On a tall one (a phone) a full-bleed band of brown is mostly empty, so it becomes a cup seen from above,
- * nearly as wide as the screen, with the mark across the coffee.
- */
-export const placeLogo: Place = (w, h, aspect) => {
-  if (w / h < 0.9) {
-    const r = Math.min(w * 0.52, h * 0.34)
-    const cy = h * 0.45
-    return { lw: Math.min(r * LIQ * 1.8, 0.94 * 2 * r * LIQ * Math.cos(Math.atan(1 / aspect))), cy, cup: { cx: w / 2, cy, r } }
-  }
-  return { lw: Math.min(w * 0.74, 1240, h * 0.3 * aspect), cy: h * 0.45 }
-}
+/** the home page's logo: big, a little above the middle */
+export const placeLogo: Place = (w, h, aspect) => ({
+  lw: w < 700 ? w * 0.86 : Math.min(w * 0.74, 1240, h * 0.3 * aspect),
+  cy: h * (w < 700 ? 0.38 : 0.45),
+})
 
 /**
  * Pour a mark in milk and let people stir it.
@@ -457,14 +356,6 @@ export function createLatte(
     const lh = lw / aspect
     return [(w - lw) / 2 / w, 1 - (cy + lh / 2) / h, lw / w, lh / h]
   }
-  /** the cup, if there is one: centre in uv, coffee radius in canvas heights, and rim radius in css px */
-  const cupGeom = () => {
-    const w = canvas.clientWidth,
-      h = canvas.clientHeight
-    const c = place(w, h, aspect).cup
-    if (!c) return null
-    return { x: c.cx / w, y: 1 - c.cy / h, liq: (c.r * LIQ) / h, cx: c.cx, cy: c.cy, r: c.r }
-  }
 
   // ---- steps ----
   const use = (p: Prog, texel: [number, number]) => {
@@ -510,16 +401,6 @@ export function createLatte(
     dye.swap()
   }
 
-  const heal = (k: number) => {
-    const u = use(P.heal, [1 / dye.w, 1 / dye.h])
-    bind(u.uTarget, 0, dye.read.tex)
-    bind(u.uLogo, 1, logoTex)
-    gl.uniform4f(u.rect, ...(logoRect() as [number, number, number, number]))
-    gl.uniform1f(u.k, k)
-    blit(dye.write)
-    dye.swap()
-  }
-
   const clearAll = () => {
     for (const d of [velocity, dye, pressure])
       for (const f of [d.read, d.write]) {
@@ -544,16 +425,6 @@ export function createLatte(
     blit(velocity.write)
     velocity.swap()
 
-    if (tiltG[0] || tiltG[1]) {
-      u = use(P.tilt, st)
-      bind(u.uVelocity, 0, velocity.read.tex)
-      bind(u.uDye, 1, dye.read.tex)
-      gl.uniform2f(u.g, tiltG[0], tiltG[1])
-      gl.uniform1f(u.dt, dt)
-      blit(velocity.write)
-      velocity.swap()
-    }
-
     u = use(P.divergence, st)
     bind(u.uVelocity, 0, velocity.read.tex)
     blit(divergence)
@@ -575,8 +446,6 @@ export function createLatte(
     u = use(P.gradient, st)
     bind(u.uPressure, 0, pressure.read.tex)
     bind(u.uVelocity, 1, velocity.read.tex)
-    const g = cupGeom()
-    gl.uniform4f(u.wall, g?.x ?? 0, g?.y ?? 0, g?.liq ?? 0, canvas.width / canvas.height)
     blit(velocity.write)
     velocity.swap()
 
@@ -605,9 +474,6 @@ export function createLatte(
     gl.uniform2f(u.dyeTexel, 1 / dye.w, 1 / dye.h)
     gl.uniform2f(u.res, canvas.width, canvas.height)
     gl.uniform1f(u.time, time)
-    const g = cupGeom()
-    const k = canvas.width / canvas.clientWidth
-    gl.uniform3f(u.cup, (g?.cx ?? 0) * k, canvas.height - (g?.cy ?? 0) * k, (g?.r ?? 0) * k)
     blit(null)
   }
 
@@ -655,44 +521,6 @@ export function createLatte(
       firstStir?.()
     }
   }
-  // tilt: the resting angle follows slowly, so a tilt sloshes the milk and holding still lets it settle
-  const tiltG: [number, number] = [0, 0]
-  let angle: [number, number] | null = null
-  let rest: [number, number] | null = null
-  const onOrient = (e: DeviceOrientationEvent) => {
-    if (e.beta == null || e.gamma == null || reduced) return
-    angle = (screen.orientation?.angle ?? 0) === 0 ? [e.beta, e.gamma] : null
-    if (angle && !rest) rest = [angle[0], angle[1]]
-  }
-  const tilt = (dt: number, now: number) => {
-    if (!angle || !rest) return void (tiltG[0] = tiltG[1] = 0)
-    const f = 1 - Math.exp(-dt / 1.6)
-    rest[0] += (angle[0] - rest[0]) * f
-    rest[1] += (angle[1] - rest[1]) * f
-    const clamp = (v: number) => Math.max(-35, Math.min(35, v))
-    const tb = clamp(angle[0] - rest[0]),
-      tg = clamp(angle[1] - rest[1])
-    tiltG[0] = tg * TILT
-    tiltG[1] = -tb * TILT
-    if (Math.abs(tb) + Math.abs(tg) > 4 && injected >= 1) {
-      idleSince = now
-      if (!stirred) {
-        stirred = true
-        firstStir?.()
-      }
-    }
-  }
-  window.addEventListener('deviceorientation', onOrient)
-  // iOS asks first, and only from a tap: ask on the first touch of the coffee
-  let asked = false
-  const askTilt = () => {
-    if (asked) return
-    asked = true
-    const D = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> }
-    D.requestPermission?.().catch(() => {})
-  }
-  canvas.addEventListener('touchend', askTilt, { passive: true })
-
   let mouseDown = false
   const onPointerMove = (e: PointerEvent) => {
     if (e.pointerType === 'mouse') move(-1, e.clientX, e.clientY, mouseDown)
@@ -747,27 +575,11 @@ export function createLatte(
       nextDrift = now + 1800 + Math.random() * 1600
       const quiet = now - idleSince > 4000
       const edge = Math.random() < 0.5
-      let x = edge ? (Math.random() < 0.5 ? 0.04 : 0.96) : 0.1 + Math.random() * 0.8
-      let y = edge ? 0.1 + Math.random() * 0.8 : Math.random() < 0.5 ? 0.05 : 0.95
-      const g = cupGeom()
-      if (g) {
-        const a = Math.random() * Math.PI * 2,
-          rr = g.liq * (0.55 + Math.random() * 0.35)
-        x = g.x + (Math.cos(a) * rr) / (canvas.width / canvas.height)
-        y = g.y + Math.sin(a) * rr
-      }
+      const x = edge ? (Math.random() < 0.5 ? 0.04 : 0.96) : 0.1 + Math.random() * 0.8
+      const y = edge ? 0.1 + Math.random() * 0.8 : Math.random() < 0.5 ? 0.05 : 0.95
       const ang = Math.random() * Math.PI * 2
       const f = quiet ? 10 : 6
       splat(x, y, Math.cos(ang) * f, Math.sin(ang) * f, 0, 0.02)
-    }
-
-    tilt(dt, now)
-
-    // left alone for a moment, the milk drifts back into the mark
-    if (logoReady && injected >= 1) {
-      const idle = now - idleSince
-      const ramp = Math.min(Math.max((idle - 1800) / 2500, 0), 1)
-      if (ramp > 0) heal(Math.min(HEAL * ramp * dt, 1))
     }
 
     step(dt)
@@ -798,8 +610,6 @@ export function createLatte(
       window.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('pointerup', onPointerUp)
       for (const t of ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const) canvas.removeEventListener(t, onTouch)
-      window.removeEventListener('deviceorientation', onOrient)
-      canvas.removeEventListener('touchend', askTilt)
     },
   }
 }

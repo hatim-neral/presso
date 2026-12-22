@@ -68,16 +68,6 @@ export default function App() {
     }
   }, [])
 
-  // each big word fills with crema as it crosses the middle of the screen
-  const indexRef = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-live', e.isIntersecting)), {
-      rootMargin: '-42% 0px -42% 0px',
-    })
-    indexRef.current!.querySelectorAll('.index-row').forEach((r) => io.observe(r))
-    return () => io.disconnect()
-  }, [])
-
   return (
     <>
       <section ref={heroRef} className={`cup${fallback ? ' is-flat' : ''}`} aria-label="A cup of PRESSO to stir">
@@ -94,7 +84,7 @@ export default function App() {
 
         {!fallback && (
           <p className={`cup-hint${stirred ? ' is-gone' : ''}`} aria-hidden="true">
-            {touch ? 'Swipe the coffee, or tilt your phone' : 'Move through the coffee'}
+            {touch ? 'Swipe through the coffee' : 'Move through the coffee'}
           </p>
         )}
 
@@ -110,7 +100,7 @@ export default function App() {
         </div>
       </section>
       <main>
-        <nav ref={indexRef} className="index" aria-label="Explore PRESSO">
+        <nav className="index" aria-label="Explore PRESSO">
           {DOORS.map((d) => (
             <a key={d.href} className="index-row" href={d.href}>
               <span className="index-word">{d.title}</span>

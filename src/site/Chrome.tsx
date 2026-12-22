@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { INSTAGRAM, PACKS, rupees } from '../shop/catalog'
 
@@ -125,37 +125,7 @@ export function PageHeader({
   )
 }
 
-/** how full the footer wordmark is: empty as it comes into view, full at the very bottom of the page */
-function useFill() {
-  const ref = useRef<HTMLAnchorElement>(null)
-  useEffect(() => {
-    const el = ref.current!
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const r = el.getBoundingClientRect()
-      const vh = window.innerHeight
-      const maxScroll = document.documentElement.scrollHeight - vh
-      const topAtEnd = r.top - (maxScroll - window.scrollY)
-      const span = vh - Math.min(topAtEnd, vh - r.height * 0.5)
-      const f = span > 0 ? (vh - r.top) / span : 1
-      el.style.setProperty('--fill', String(Math.max(0, Math.min(1, f)).toFixed(3)))
-    }
-    const queue = () => (raf ||= requestAnimationFrame(update))
-    update()
-    window.addEventListener('scroll', queue, { passive: true })
-    window.addEventListener('resize', queue)
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', queue)
-      window.removeEventListener('resize', queue)
-    }
-  }, [])
-  return ref
-}
-
 export function SiteFooter() {
-  const mark = useFill()
   return (
     <footer className="footer">
       <div className="footer-top">
@@ -170,11 +140,8 @@ export function SiteFooter() {
           <a href={`${B}policies/#terms`}>Terms</a>
         </nav>
       </div>
-      <a href={B} className="footer-mark" ref={mark} style={{ '--mark': `url(${B}img/presso-wordmark.png)` } as CSSProperties}>
+      <a href={B} className="footer-mark">
         <img src={`${B}img/presso-wordmark.png`} alt="PRESSO home" width={2100} height={451} loading="lazy" />
-        <span className="footer-liquid" aria-hidden="true">
-          <span className="footer-liquid-body" />
-        </span>
       </a>
       <p className="footer-note">&copy; 2026 PRESSO. Made by Hatim and Alanwar, from the hills of Chikmagalur.</p>
     </footer>

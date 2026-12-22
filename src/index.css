@@ -513,38 +513,15 @@ a {
   border-radius: 0.5rem;
 }
 
-@property --lvl {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 0%;
-}
-
-/* milk letters that fill with crema, wave and all, on hover or as they cross the middle of the screen */
 .index-word {
-  /* room for the p's tail, which the text clip would otherwise cut */
-  padding-bottom: 0.18em;
-  margin-bottom: -0.18em;
   font-family: var(--display);
   font-size: clamp(3rem, 1.4rem + 7vw, 8.5rem);
   line-height: 0.95;
-  color: transparent;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200' preserveAspectRatio='none'%3E%3Crect width='120' height='200' fill='%23f3e8d6'/%3E%3Cpath d='M0 100 Q15 93 30 100 T60 100 T90 100 T120 100 V200 H0 Z' fill='%23d9a467'/%3E%3C/svg%3E") 0 var(--lvl) / 1.3em 200% repeat-x;
-  -webkit-background-clip: text;
-  background-clip: text;
-  --lvl: 0%;
-  transition: --lvl 900ms cubic-bezier(0.45, 0, 0.2, 1);
-  animation: wave-x 1.6s linear infinite;
+  transition: color 200ms ease;
 }
 
-.index-row:hover .index-word,
-.index-row.is-live .index-word {
-  --lvl: 100%;
-}
-
-@keyframes wave-x {
-  to {
-    background-position-x: 1.3em;
-  }
+.index-row:hover .index-word {
+  color: var(--crema);
 }
 
 .index-line {
@@ -1106,108 +1083,6 @@ a {
   stroke: rgb(243 232 214 / 0.28);
 }
 
-/* the pour: each part waits for its moment (--t), then the layers rise in turn */
-.glass-svg {
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.glass-svg :is(.glass-layer, .glass-stream, .glass-drop, .glass-ice, .glass-orange, .glass-bubble) {
-  transform-box: fill-box;
-}
-
-.glass-svg:not(.is-poured) :is(.glass-layer, .glass-stream, .glass-drop, .glass-cap, .glass-ice, .glass-orange, .glass-bubble, .glass-steam) {
-  opacity: 0;
-}
-
-.is-poured .glass-layer {
-  transform-origin: 50% 100%;
-  animation: glass-rise 0.6s var(--t) cubic-bezier(0.3, 0, 0.2, 1) both;
-}
-
-.is-poured .glass-stream {
-  transform-origin: 50% 0;
-  animation: glass-stream 0.75s calc(var(--t) - 0.12s) ease-in-out both;
-}
-
-.is-poured .glass-drop {
-  transform-origin: 50% 100%;
-  animation: glass-drop 0.6s var(--t) cubic-bezier(0.3, 1.4, 0.5, 1) both;
-}
-
-.is-poured .glass-ice {
-  animation: glass-ice 0.55s var(--t) cubic-bezier(0.3, 1.45, 0.55, 1) both;
-}
-
-.is-poured .glass-orange {
-  transform-origin: 50% 100%;
-  animation: glass-pop 0.45s var(--t) cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
-
-.is-poured .glass-bubble {
-  animation: glass-bubble 1.4s var(--t) ease-out both;
-}
-
-.is-poured :is(.glass-cap, .glass-steam) {
-  animation: glass-fade 0.9s var(--t) ease both;
-}
-
-@keyframes glass-rise {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-@keyframes glass-stream {
-  0% {
-    transform: scaleY(0);
-  }
-  25%,
-  80% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(1);
-    opacity: 0;
-  }
-}
-
-@keyframes glass-drop {
-  from {
-    transform: translateY(-160px);
-  }
-}
-
-@keyframes glass-ice {
-  from {
-    transform: translateY(-130px);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-}
-
-@keyframes glass-pop {
-  from {
-    transform: scale(0);
-  }
-}
-
-@keyframes glass-bubble {
-  from {
-    transform: translateY(24px);
-    opacity: 0;
-  }
-}
-
-@keyframes glass-fade {
-  from {
-    opacity: 0;
-  }
-}
-
 .glasses-item h3 {
   font-family: var(--display);
   font-weight: 400;
@@ -1639,105 +1514,13 @@ a {
 }
 
 .footer-mark {
-  position: relative;
   display: block;
   margin-top: clamp(3rem, 9vh, 6rem);
   border-radius: 0.5rem;
 }
 
-/* the wordmark starts as an empty outline of itself and fills with red as the page runs out */
 .footer-mark img {
   width: 100%;
-  opacity: 0.16;
-}
-
-.footer-liquid {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  -webkit-mask: var(--mark) center / 100% 100% no-repeat;
-  mask: var(--mark) center / 100% 100% no-repeat;
-}
-
-.footer-liquid-body {
-  position: absolute;
-  inset: calc((1 - var(--fill, 0)) * 100% + 0.5rem) 0 0;
-  background: var(--red);
-}
-
-.footer-liquid-body::before {
-  content: '';
-  position: absolute;
-  bottom: calc(100% - 1px);
-  left: 0;
-  width: calc(100% + 9rem);
-  height: 1.1rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 22' preserveAspectRatio='none'%3E%3Cpath d='M0 11 Q18 0 36 11 T72 11 T108 11 T144 11 V22 H0 Z' fill='%23d8261e'/%3E%3C/svg%3E") 0 0 / 9rem 100% repeat-x;
-  animation: wave-slide 1.8s linear infinite;
-}
-
-@keyframes wave-slide {
-  to {
-    transform: translateX(-9rem);
-  }
-}
-
-/* ---------- moving between pages: the screen fills with coffee, then drains ---------- */
-
-html.is-arriving {
-  background: #2c150a;
-}
-
-html.is-arriving body {
-  opacity: 0;
-  /* if the script never runs, show the page anyway */
-  animation: arrive-anyway 0s 1.2s forwards;
-}
-
-@keyframes arrive-anyway {
-  to {
-    opacity: 1;
-  }
-}
-
-.pour-cover {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  pointer-events: none;
-  background: linear-gradient(#3a1c0d, #24110a 60%, #1a0c06);
-  transform: translateY(calc(100% + 3rem));
-}
-
-.pour-cover::before {
-  content: '';
-  position: absolute;
-  bottom: calc(100% - 1px);
-  left: 0;
-  width: calc(100% + 12rem);
-  height: 2.4rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 30' preserveAspectRatio='none'%3E%3Cpath d='M0 15 Q24 0 48 15 T96 15 T144 15 T192 15 V30 H0 Z' fill='%233a1c0d'/%3E%3Cpath d='M0 15 Q24 0 48 15 T96 15 T144 15 T192 15' fill='none' stroke='%23d9a467' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 12rem 100% repeat-x;
-  animation: wave-slide-wide 0.9s linear infinite;
-}
-
-@keyframes wave-slide-wide {
-  to {
-    transform: translateX(-12rem);
-  }
-}
-
-.pour-cover.is-filling {
-  transform: translateY(0);
-  transition: transform 460ms cubic-bezier(0.55, 0, 0.35, 1);
-}
-
-.pour-cover.is-full {
-  transform: translateY(0);
-}
-
-.pour-cover.is-draining {
-  transform: translateY(calc(100% + 3rem));
-  transition: transform 700ms cubic-bezier(0.5, 0, 0.3, 1);
 }
 
 .footer-note {
@@ -1773,9 +1556,8 @@ html.is-arriving body {
     font-size: 1rem;
   }
 
-  /* portrait: the hint sits in the cup, under the mark */
   .cup-hint {
-    top: 53%;
+    top: 48%;
   }
 
   .cup-line {
@@ -1872,24 +1654,6 @@ html.is-arriving body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glass-svg :is(.glass-layer, .glass-drop, .glass-cap, .glass-ice, .glass-orange, .glass-bubble, .glass-steam) {
-    animation: none !important;
-    opacity: 1 !important;
-  }
-
-  .glass-stream {
-    display: none;
-  }
-
-  .index-word,
-  .footer-liquid-body::before {
-    animation: none;
-  }
-
-  .index-word {
-    transition: none;
-  }
-
   html {
     scroll-behavior: auto;
   }

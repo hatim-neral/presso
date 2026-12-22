@@ -6,9 +6,6 @@ import '@fontsource/kalam/400.css'
 import '@fontsource/kalam/700.css'
 import './index.css'
 import App from './App.tsx'
-import { installPourNav } from './site/pourNav'
-
-installPourNav()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
