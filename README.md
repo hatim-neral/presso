@@ -34,7 +34,28 @@ It reads `label/label.config.json` and writes to `label/out/`:
 - `presso-label-proof.png`: the same, with the safe area shown as a blue dashed line
 - `presso-label-flat.png`: the label unrolled to a rectangle, useful as a Gemini reference.
 
-The bottle tapers, so the sticker is a curved ring segment rather than a rectangle. A rectangle would crease and sit crooked. The curve comes from three measurements in the config: the bottle's diameter where the bottom of the label sits, its diameter where the top sits, and the label's height. **The defaults are estimates from a photo. Measure the real bottle before printing.** Text marked `[like this]` on the back panel is a placeholder for legal details. The build warns if the back-panel text runs into the barcode space.
+The bottle tapers, so the sticker is a curved ring segment rather than a rectangle. A rectangle would crease and sit crooked. The curve comes from three measurements in the config: the bottle's diameter where the bottom of the label sits, its diameter where the top sits, and the label's height. **The defaults are estimates from a photo. Measure the real bottle before printing.** Text marked `[like this]` is a placeholder for legal details. The back panels (ingredients, nutrition, storage, price, maker) read `packaging/product.json`, and the build warns if any panel's text runs past its bottom.
+
+## Box and cap seal
+
+```
+npm run box     # mailer box
+npm run seal    # cap seal sticker
+npm run pack    # label, box and seal together
+```
+
+- `packaging/product.json` holds everything the law and the customer need to read: ingredients, nutrition, storage, caffeine warning, MRP, maker, FSSAI and customer care. The label, box and seal all read it. **The nutrition numbers are sample values. Replace them with your lab report before printing.**
+- `packaging/box.config.json` sets the box's inside size. The default, 240 x 130 x 70 mm, fits one bottle lying down (about 220 x 58 mm, estimated from a photo) with the jigger beside it. Measure the real bottle and jigger first.
+- The box is a roll-end, tuck-front mailer (FEFCO 0427 style). On the flat sheet the lid and front wall are drawn upside down and the sides sideways, so everything reads upright once folded. The allowances for board thickness are approximate: send `presso-box-dieline.pdf` to your box maker and let them adjust it for their board.
+- Outputs in `packaging/out/`:
+  - `presso-box-outside-print.pdf/.svg`: the artwork with 3 mm bleed, plus cut lines (magenta, `CutContour`) and crease lines (cyan dashed, `Crease`)
+  - `presso-box-inside-print.pdf/.svg`: an optional second side with the handwritten note under the lid
+  - `presso-box-dieline.pdf/.svg`: lines only, with panel names and sizes
+  - `presso-box-proof.png`, for checking
+  - `presso-box-mockup.png`: the closed box in 3D
+  - `presso-seal-print.pdf/.svg`: the strip over the cap, with an "opened on" box for the 30-day rule
+  - `presso-seal-proof.png`
+- The PDFs come from Chrome, so the cut and crease lines are ordinary coloured paths, not spot colours. Most printers accept that. Some will ask you to move them to a spot-colour layer, which is a quick job in Illustrator.
 
 ## Credits and licences
 

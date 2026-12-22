@@ -26,31 +26,77 @@ text{font-family:'Familjen Grotesk',sans-serif;}</style>
 <path id="t3" d="M-146.324 361.202 A389.715 389.715 0 0 0 146.324 361.202"/>
 <path id="t4" d="M-146.462 369.353 A397.333 397.333 0 0 0 146.462 369.353"/>
 <path id="t5" d="M-146.604 378.165 A405.588 405.588 0 0 0 146.604 378.165"/>
-<path id="t6" d="M27.26 357.416 A358.454 358.454 0 0 0 283.67 219.136"/>
-<path id="t7" d="M27.556 361.305 A362.354 362.354 0 0 0 284.75 224.094"/>
-<path id="t8" d="M28.089 368.285 A369.354 369.354 0 0 0 286.631 232.949"/>
-<path id="t9" d="M28.91 379.053 A380.154 380.154 0 0 0 289.401 246.504"/>
-<path id="t10" d="M29.184 382.643 A383.754 383.754 0 0 0 290.292 250.994"/>
-<path id="t11" d="M29.458 386.233 A387.354 387.354 0 0 0 291.167 255.471"/>
-<path id="t12" d="M29.731 389.822 A390.954 390.954 0 0 0 292.026 259.934"/>
-<path id="t13" d="M30.218 396.204 A397.354 397.354 0 0 0 293.519 267.837"/>
-<path id="t14" d="M30.439 399.095 A400.254 400.254 0 0 0 294.181 271.406"/>
-<path id="t15" d="M-54.362 345.385 A349.637 349.637 0 0 0 225.755 266.984"/>
-<path id="t16" d="M-54.743 347.805 A352.087 352.087 0 0 0 225.727 270.207"/>
-<path id="t17" d="M-55.124 350.225 A354.537 354.537 0 0 0 225.692 273.421"/>
-<path id="t18" d="M-55.614 353.337 A357.687 357.687 0 0 0 225.636 277.54"/>
-<path id="t19" d="M-55.995 355.757 A360.137 360.137 0 0 0 225.583 280.732"/>
-<path id="t20" d="M-56.375 358.177 A362.587 362.587 0 0 0 225.523 283.916"/>
-<path id="t21" d="M-56.865 361.289 A365.737 365.737 0 0 0 225.436 287.996"/>
-<path id="t22" d="M-57.246 363.709 A368.187 368.187 0 0 0 225.36 291.16"/>
-<path id="t23" d="M-57.627 366.129 A370.637 370.637 0 0 0 225.278 294.315"/>
-<path id="t24" d="M-58.117 369.241 A373.787 373.787 0 0 0 225.162 298.359"/>
-<path id="t25" d="M-58.498 371.661 A376.237 376.237 0 0 0 225.066 301.495"/>
-<path id="t26" d="M-58.988 374.773 A379.387 379.387 0 0 0 224.932 305.515"/>
-<path id="t27" d="M-59.477 377.884 A382.537 382.537 0 0 0 224.789 309.522"/>
-<path id="t28" d="M-59.967 380.996 A385.687 385.687 0 0 0 224.637 313.516"/>
-<path id="t29" d="M-60.457 384.108 A388.837 388.837 0 0 0 224.475 317.498"/>
-<path id="t30" d="M-60.838 386.528 A391.287 391.287 0 0 0 224.343 320.586"/>
+<path id="t6" d="M24.83 327.949 A328.888 328.888 0 0 0 274.549 181.079"/>
+<path id="t7" d="M25.049 330.841 A331.788 331.788 0 0 0 275.505 184.878"/>
+<path id="t8" d="M25.367 335.029 A335.988 335.988 0 0 0 276.859 190.36"/>
+<path id="t9" d="M25.925 342.408 A343.388 343.388 0 0 0 279.161 199.961"/>
+<path id="t10" d="M26.106 344.801 A345.788 345.788 0 0 0 279.886 203.059"/>
+<path id="t11" d="M26.394 348.595 A349.593 349.593 0 0 0 281.014 207.957"/>
+<path id="t12" d="M26.565 350.863 A351.868 351.868 0 0 0 281.677 210.876"/>
+<path id="t13" d="M26.737 353.132 A354.143 354.143 0 0 0 282.332 213.789"/>
+<path id="t14" d="M26.909 355.4 A356.418 356.418 0 0 0 282.978 216.696"/>
+<path id="t15" d="M27.181 358.995 A360.023 360.023 0 0 0 283.985 221.289"/>
+<path id="t16" d="M27.353 361.264 A362.298 362.298 0 0 0 284.611 224.179"/>
+<path id="t17" d="M27.525 363.532 A364.573 364.573 0 0 0 285.228 227.064"/>
+<path id="t18" d="M27.696 365.801 A366.848 366.848 0 0 0 285.838 229.943"/>
+<path id="t19" d="M27.868 368.069 A369.123 369.123 0 0 0 286.441 232.815"/>
+<path id="t20" d="M28.14 371.664 A372.728 372.728 0 0 0 287.382 237.355"/>
+<path id="t21" d="M28.297 373.738 A374.808 374.808 0 0 0 287.917 239.968"/>
+<path id="t22" d="M-51.191 324.074 A328.093 328.093 0 0 0 225.485 238.33"/>
+<path id="t23" d="M-51.546 326.322 A330.368 330.368 0 0 0 225.533 241.408"/>
+<path id="t24" d="M-51.901 328.569 A332.643 332.643 0 0 0 225.572 244.476"/>
+<path id="t25" d="M-52.226 330.623 A334.723 334.723 0 0 0 225.6 247.273"/>
+<path id="t26" d="M-52.803 334.278 A338.423 338.423 0 0 0 225.633 252.229"/>
+<path id="t27" d="M-284.021 188.484 A340.873 340.873 0 0 0 -35.66 339.002"/>
+<path id="t28" d="M-281.076 192.848 A340.873 340.873 0 0 0 -30.42 339.513"/>
+<path id="t29" d="M-278.39 196.706 A340.873 340.873 0 0 0 -25.735 339.9"/>
+<path id="t30" d="M-284.624 190.733 A342.623 342.623 0 0 0 -35.843 340.743"/>
+<path id="t31" d="M-281.645 195.107 A342.623 342.623 0 0 0 -30.576 341.256"/>
+<path id="t32" d="M-53.887 341.143 A345.373 345.373 0 0 0 225.639 261.476"/>
+<path id="t33" d="M-285.561 194.26 A345.373 345.373 0 0 0 -36.131 343.478"/>
+<path id="t34" d="M-282.527 198.647 A345.373 345.373 0 0 0 -30.822 343.995"/>
+<path id="t35" d="M-279.761 202.524 A345.373 345.373 0 0 0 -26.075 344.387"/>
+<path id="t36" d="M-54.316 343.859 A348.123 348.123 0 0 0 225.621 265.112"/>
+<path id="t37" d="M-286.485 197.777 A348.123 348.123 0 0 0 -36.418 346.212"/>
+<path id="t38" d="M-283.396 202.178 A348.123 348.123 0 0 0 -31.067 346.734"/>
+<path id="t39" d="M-54.745 346.575 A350.873 350.873 0 0 0 225.594 268.736"/>
+<path id="t40" d="M-287.395 201.285 A350.873 350.873 0 0 0 -36.706 348.947"/>
+<path id="t41" d="M-284.252 205.7 A350.873 350.873 0 0 0 -31.312 349.473"/>
+<path id="t42" d="M-53.825 349.502 A353.623 353.623 0 0 0 226.606 271.475"/>
+<path id="t43" d="M-288.292 204.784 A353.623 353.623 0 0 0 -36.994 351.682"/>
+<path id="t44" d="M-285.095 209.212 A353.623 353.623 0 0 0 -31.558 352.212"/>
+<path id="t45" d="M-54.244 352.22 A356.373 356.373 0 0 0 226.572 275.075"/>
+<path id="t46" d="M-289.177 208.274 A356.373 356.373 0 0 0 -37.281 354.417"/>
+<path id="t47" d="M-285.926 212.716 A356.373 356.373 0 0 0 -31.803 354.951"/>
+<path id="t48" d="M-282.965 216.638 A356.373 356.373 0 0 0 -26.906 355.356"/>
+<path id="t49" d="M-56.033 354.724 A359.123 359.123 0 0 0 225.451 279.537"/>
+<path id="t50" d="M-290.049 211.756 A359.123 359.123 0 0 0 -37.569 357.152"/>
+<path id="t51" d="M-286.744 216.21 A359.123 359.123 0 0 0 -32.049 357.69"/>
+<path id="t52" d="M-283.736 220.144 A359.123 359.123 0 0 0 -27.113 358.098"/>
+<path id="t53" d="M-55.081 357.656 A361.873 361.873 0 0 0 226.477 282.241"/>
+<path id="t54" d="M-290.91 215.228 A361.873 361.873 0 0 0 -37.857 359.887"/>
+<path id="t55" d="M-287.551 219.695 A361.873 361.873 0 0 0 -32.294 360.429"/>
+<path id="t56" d="M-284.494 223.64 A361.873 361.873 0 0 0 -27.321 360.84"/>
+<path id="t57" d="M-55.5 360.374 A364.623 364.623 0 0 0 226.415 285.807"/>
+<path id="t58" d="M-291.759 218.692 A364.623 364.623 0 0 0 -38.145 362.622"/>
+<path id="t59" d="M-288.347 223.172 A364.623 364.623 0 0 0 -32.539 363.168"/>
+<path id="t60" d="M-285.242 227.127 A364.623 364.623 0 0 0 -27.528 363.582"/>
+<path id="t61" d="M-57.32 362.873 A367.373 367.373 0 0 0 225.226 290.234"/>
+<path id="t62" d="M-292.597 222.148 A367.373 367.373 0 0 0 -38.432 365.357"/>
+<path id="t63" d="M-289.131 226.64 A367.373 367.373 0 0 0 -32.785 365.907"/>
+<path id="t64" d="M-285.978 230.606 A367.373 367.373 0 0 0 -27.736 366.324"/>
+<path id="t65" d="M-57.749 365.59 A370.123 370.123 0 0 0 225.134 293.778"/>
+<path id="t66" d="M-293.424 225.595 A370.123 370.123 0 0 0 -38.72 368.092"/>
+<path id="t67" d="M-289.905 230.1 A370.123 370.123 0 0 0 -33.03 368.646"/>
+<path id="t68" d="M-58.155 368.158 A372.723 372.723 0 0 0 225.039 297.119"/>
+<path id="t69" d="M-58.623 371.121 A375.723 375.723 0 0 0 224.92 300.962"/>
+<path id="t70" d="M-58.935 373.097 A377.723 377.723 0 0 0 224.837 303.518"/>
+<path id="t71" d="M-59.418 376.159 A380.823 380.823 0 0 0 224.699 307.468"/>
+<path id="t72" d="M-59.746 378.233 A382.923 382.923 0 0 0 224.6 310.136"/>
+<path id="t73" d="M-60.074 380.307 A385.023 385.023 0 0 0 224.497 312.799"/>
+<path id="t74" d="M-60.401 382.382 A387.123 387.123 0 0 0 224.39 315.457"/>
+<path id="t75" d="M-60.729 384.456 A389.223 389.223 0 0 0 224.279 318.109"/>
+<path id="t76" d="M-61.057 386.53 A391.323 391.323 0 0 0 224.165 320.755"/>
 </defs>
 <g id="artwork" clip-path="url(#bleedClip)">
 <path d="M-72.946 405.681 A412.188 412.188 0 0 0 72.946 405.681 L55.386 308.026 A312.965 312.965 0 0 1 -55.386 308.026 Z" fill="url(#bg)"/>
@@ -64,35 +110,94 @@ text{font-family:'Familjen Grotesk',sans-serif;}</style>
 <text font-size="2.9" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="middle"><textPath href="#t4" startOffset="50%">Pour it, Mix it, Sip it.</textPath></text>
 <text font-size="2.3" font-weight="400" fill="#7a5a44" letter-spacing="0" text-anchor="middle"><textPath href="#t5" startOffset="50%">Net Qty. 300 ml</textPath></text>
 <g transform="translate(-20.038 403.29) rotate(2.844)"><rect x="-2.2" y="-2.2" width="4.4" height="4.4" fill="#fff" stroke="#3f9a35" stroke-width="0.45"/><circle r="1.15" fill="#3f9a35"/></g>
-<path d="M27.867 403.513 A404.474 404.474 0 0 0 65.752 399.094 L57.393 348.358 A353.054 353.054 0 0 1 24.324 352.215 Z" fill="#fffaf3"/>
-<text font-size="3" font-weight="700" fill="#24120a" letter-spacing="-0.04" text-anchor="start"><textPath href="#t6" startOffset="0%">100% Arabica Coffee</textPath></text>
-<text font-size="2.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t7" startOffset="0%">Espresso Concentrate</textPath></text>
-<text font-size="2.5" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t8" startOffset="0%">Medium – Dark Roast</textPath></text>
-<g transform="translate(29.715 371.367) rotate(-4.575)"><circle r="1.35" fill="#7a4a2a"/></g><g transform="translate(33.401 371.054) rotate(-5.144)"><circle r="1.35" fill="#7a4a2a"/></g><g transform="translate(37.083 370.704) rotate(-5.713)"><circle r="1.35" fill="#7a4a2a"/></g><g transform="translate(40.762 370.318) rotate(-6.281)"><circle r="1.35" fill="#d9d4cf"/><path d="M0 -1.35 A1.35 1.35 0 0 0 0 1.35 Z" fill="#7a4a2a"/></g><g transform="translate(44.437 369.895) rotate(-6.85)"><circle r="1.35" fill="#d9d4cf"/></g>
-<text font-size="2.2" font-weight="400" fill="#7a5a44" letter-spacing="0" text-anchor="start"><textPath href="#t9" startOffset="0%">Notes</textPath></text>
-<text font-size="2.5" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t10" startOffset="0%">Nutty</textPath></text>
-<text font-size="2.5" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t11" startOffset="0%">Caramel</textPath></text>
-<text font-size="2.5" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t12" startOffset="0%">Milk Chocolate</textPath></text>
-<text font-size="2.05" font-weight="400" fill="#7a5a44" letter-spacing="0" text-anchor="start"><textPath href="#t13" startOffset="0%">Shake well. Pour one jigger,</textPath></text>
-<text font-size="2.05" font-weight="400" fill="#7a5a44" letter-spacing="0" text-anchor="start"><textPath href="#t14" startOffset="0%">top with milk, water or ice.</textPath></text>
-<path d="M-65.752 399.094 A404.474 404.474 0 0 0 -27.867 403.513 L-23.799 344.616 A345.437 345.437 0 0 1 -56.155 340.842 Z" fill="#fffaf3"/>
-<text font-size="1.85" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t15" startOffset="0%">Ingredients</textPath></text>
-<text font-size="1.85" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t16" startOffset="0%">Brewed coffee (100% Arabica),</textPath></text>
-<text font-size="1.85" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t17" startOffset="0%">water.</textPath></text>
-<text font-size="1.85" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t18" startOffset="0%">Storage</textPath></text>
-<text font-size="1.85" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t19" startOffset="0%">Refrigerate after opening.</textPath></text>
-<text font-size="1.85" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t20" startOffset="0%">Use within [__] days.</textPath></text>
-<text font-size="1.85" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t21" startOffset="0%">Mfd. &amp; Mktd. by</textPath></text>
-<text font-size="1.85" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t22" startOffset="0%">[Company name]</textPath></text>
-<text font-size="1.85" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t23" startOffset="0%">[Address, City, PIN]</textPath></text>
-<text font-size="1.85" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t24" startOffset="0%">FSSAI Lic. No.</textPath></text>
-<text font-size="1.85" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t25" startOffset="0%">[00000000000000]</textPath></text>
-<text font-size="1.85" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t26" startOffset="0%">Batch [____]   Mfg. [__/__/__]</textPath></text>
-<text font-size="1.85" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t27" startOffset="0%">Best before [__] days from mfg.</textPath></text>
-<text font-size="1.85" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t28" startOffset="0%">MRP ₹[___] (incl. of all taxes)</textPath></text>
-<text font-size="1.85" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t29" startOffset="0%">Customer care</textPath></text>
-<text font-size="1.85" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t30" startOffset="0%">[phone / email]</textPath></text>
-<g transform="translate(-49.936 394.93) rotate(7.206)"><rect x="-11" y="-4" width="22" height="8" fill="#fff" stroke="#7a5a44" stroke-width="0.25" stroke-dasharray="0.8 0.6"/><text y="0.7" font-size="1.8" text-anchor="middle" fill="#7a5a44">EAN-13 barcode</text></g>
+<path d="M27.867 403.513 A404.474 404.474 0 0 0 65.752 399.094 L52.749 320.171 A324.488 324.488 0 0 1 22.356 323.717 Z" fill="#fffaf3"/>
+<text font-size="2.7" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t6" startOffset="0%">100% Arabica Coffee</textPath></text>
+<text font-size="2.2" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t7" startOffset="0%">Espresso Concentrate</textPath></text>
+<text font-size="2" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t8" startOffset="0%">Medium – Dark Roast</textPath></text>
+<g transform="translate(26.851 337.923) rotate(-4.543)"><circle r="1.35" fill="#7a4a2a"/></g><g transform="translate(30.205 337.639) rotate(-5.112)"><circle r="1.35" fill="#7a4a2a"/></g><g transform="translate(33.556 337.323) rotate(-5.681)"><circle r="1.35" fill="#7a4a2a"/></g><g transform="translate(36.904 336.973) rotate(-6.25)"><circle r="1.35" fill="#d9d4cf"/><path d="M0 -1.35 A1.35 1.35 0 0 0 0 1.35 Z" fill="#7a4a2a"/></g><g transform="translate(40.248 336.59) rotate(-6.819)"><circle r="1.35" fill="#d9d4cf"/></g>
+<text font-size="1.9" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t9" startOffset="0%">Notes: nutty, caramel,</textPath></text>
+<text font-size="1.9" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t10" startOffset="0%">milk chocolate.</textPath></text>
+<text font-size="1.85" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t11" startOffset="0%">How to</textPath></text>
+<text font-size="1.75" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t12" startOffset="0%">Pour 10 ml (one side of the jigger),</textPath></text>
+<text font-size="1.75" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t13" startOffset="0%">or 20 ml for strong. Top with milk,</textPath></text>
+<text font-size="1.75" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t14" startOffset="0%">water or ice.</textPath></text>
+<text font-size="1.85" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t15" startOffset="0%">Storage</textPath></text>
+<text font-size="1.75" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t16" startOffset="0%">Shake well before use.</textPath></text>
+<text font-size="1.75" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t17" startOffset="0%">Best before 6 months from manufacture.</textPath></text>
+<text font-size="1.75" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t18" startOffset="0%">Once opened, keep refrigerated and</textPath></text>
+<text font-size="1.75" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t19" startOffset="0%">use within 30 days.</textPath></text>
+<text font-size="1.85" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t20" startOffset="0%">MRP ₹599.00 (incl. of all taxes)</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t21" startOffset="0%">Unit sale price ₹199.67 per 100 ml</textPath></text>
+<g transform="translate(38.006 397.059) rotate(-5.468)"><rect x="-7.2" y="-4" width="14.4" height="8" fill="#fff" stroke="#7a5a44" stroke-width="0.2" stroke-dasharray="0.7 0.5"/><text y="-1.3" font-size="1.35" text-anchor="middle" fill="#7a5a44">Batch / Mfg. /</text><text y="0.6" font-size="1.35" text-anchor="middle" fill="#7a5a44">Best before</text><text y="2.5" font-size="1.2" text-anchor="middle" fill="#7a5a44">(coded at filling)</text></g>
+<g transform="translate(54.181 395.177) rotate(-7.807)"><rect x="-7.6" y="-4" width="15.2" height="8" fill="#fff" stroke="#7a5a44" stroke-width="0.2" stroke-dasharray="0.7 0.5"/><text y="0.5" font-size="1.4" text-anchor="middle" fill="#7a5a44">EAN-13</text></g>
+<path d="M-65.752 399.094 A404.474 404.474 0 0 0 -27.867 403.513 L-22.356 323.717 A324.488 324.488 0 0 1 -52.749 320.171 Z" fill="#fffaf3"/>
+<text font-size="1.85" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t22" startOffset="0%">Ingredients</textPath></text>
+<text font-size="1.75" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t23" startOffset="0%">Brewed coffee (100% Arabica),</textPath></text>
+<text font-size="1.75" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t24" startOffset="0%">water.</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t25" startOffset="0%">Allergens: none.</textPath></text>
+<text font-size="1.9" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t26" startOffset="0%">Nutrition information</textPath></text>
+<path d="M-52.912 334.969 A339.123 339.123 0 0 0 -25.603 338.155" fill="none" stroke="#24120a" stroke-width="0.35"/>
+<text font-size="1.35" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t27" startOffset="100%">per</textPath></text>
+<text font-size="1.35" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t28" startOffset="100%">per</textPath></text>
+<text font-size="1.35" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t29" startOffset="100%">%RDA*</textPath></text>
+<text font-size="1.35" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t30" startOffset="100%">100 ml</textPath></text>
+<text font-size="1.35" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t31" startOffset="100%">10 ml</textPath></text>
+<path d="M-53.567 339.118 A343.323 343.323 0 0 0 -25.92 342.343" fill="none" stroke="#24120a" stroke-width="0.15"/>
+<text font-size="1.6" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t32" startOffset="0%">Energy (kcal)</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t33" startOffset="100%">12</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t34" startOffset="100%">1.2</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t35" startOffset="100%">0.1%</textPath></text>
+<path d="M-53.996 341.834 A346.073 346.073 0 0 0 -26.128 345.085" fill="none" stroke="#24120a" stroke-width="0.08"/>
+<text font-size="1.6" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t36" startOffset="0%">Protein (g)</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t37" startOffset="100%">0.6</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t38" startOffset="100%">0.1</textPath></text>
+<path d="M-54.425 344.551 A348.823 348.823 0 0 0 -26.336 347.827" fill="none" stroke="#24120a" stroke-width="0.08"/>
+<text font-size="1.6" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t39" startOffset="0%">Carbohydrate (g)</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t40" startOffset="100%">1.9</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t41" startOffset="100%">0.2</textPath></text>
+<path d="M-54.855 347.267 A351.573 351.573 0 0 0 -26.543 350.569" fill="none" stroke="#24120a" stroke-width="0.08"/>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t42" startOffset="0%">Total sugars (g)</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t43" startOffset="100%">0</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t44" startOffset="100%">0</textPath></text>
+<path d="M-55.284 349.983 A354.323 354.323 0 0 0 -26.751 353.311" fill="none" stroke="#24120a" stroke-width="0.08"/>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t45" startOffset="0%">Added sugars (g)</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t46" startOffset="100%">0</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t47" startOffset="100%">0</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t48" startOffset="100%">0%</textPath></text>
+<path d="M-55.713 352.7 A357.073 357.073 0 0 0 -26.958 356.054" fill="none" stroke="#24120a" stroke-width="0.08"/>
+<text font-size="1.6" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t49" startOffset="0%">Total fat (g)</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t50" startOffset="100%">0.1</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t51" startOffset="100%">0</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t52" startOffset="100%">0%</textPath></text>
+<path d="M-56.142 355.416 A359.823 359.823 0 0 0 -27.166 358.796" fill="none" stroke="#24120a" stroke-width="0.08"/>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t53" startOffset="0%">Saturated fat (g)</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t54" startOffset="100%">0</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t55" startOffset="100%">0</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t56" startOffset="100%">0%</textPath></text>
+<path d="M-56.571 358.132 A362.573 362.573 0 0 0 -27.374 361.538" fill="none" stroke="#24120a" stroke-width="0.08"/>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t57" startOffset="0%">Trans fat (g)</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t58" startOffset="100%">0</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t59" startOffset="100%">0</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t60" startOffset="100%">0%</textPath></text>
+<path d="M-57 360.849 A365.323 365.323 0 0 0 -27.581 364.28" fill="none" stroke="#24120a" stroke-width="0.08"/>
+<text font-size="1.6" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t61" startOffset="0%">Sodium (mg)</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t62" startOffset="100%">15</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t63" startOffset="100%">1.5</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t64" startOffset="100%">0.1%</textPath></text>
+<path d="M-57.429 363.565 A368.073 368.073 0 0 0 -27.789 367.022" fill="none" stroke="#24120a" stroke-width="0.08"/>
+<text font-size="1.6" font-weight="600" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t65" startOffset="0%">Caffeine (mg)</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t66" startOffset="100%">600</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="end"><textPath href="#t67" startOffset="100%">60</textPath></text>
+<path d="M-57.858 366.281 A370.823 370.823 0 0 0 -27.996 369.764" fill="none" stroke="#24120a" stroke-width="0.08"/>
+<text font-size="1.3" font-weight="400" fill="#7a5a44" letter-spacing="0" text-anchor="start"><textPath href="#t68" startOffset="0%">*Per serve, of a 2,000 kcal daily diet.</textPath></text>
+<text font-size="1.55" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t69" startOffset="0%">Contains caffeine. Not recommended for</textPath></text>
+<text font-size="1.55" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t70" startOffset="0%">children, pregnant or lactating women.</textPath></text>
+<text font-size="1.6" font-weight="700" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t71" startOffset="0%">Mfd. &amp; Mktd. by</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t72" startOffset="0%">[Company name]</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t73" startOffset="0%">[Address, City, PIN]</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t74" startOffset="0%">FSSAI Lic. No. [00000000000000]</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t75" startOffset="0%">Customer care: [phone]  [email]</textPath></text>
+<text font-size="1.6" font-weight="400" fill="#24120a" letter-spacing="0" text-anchor="start"><textPath href="#t76" startOffset="0%">Country of origin: India</textPath></text>
 </g>
 <path id="CutContour" d="M-70.027 404.166 A410.188 410.188 0 0 0 70.027 404.166 L53.771 310.342 A314.965 314.965 0 0 1 -53.771 310.342 Z" fill="none" stroke="#ec008c" stroke-width="0.25"/>
 

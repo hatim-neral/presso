@@ -9,6 +9,9 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "label": "node label/build-label.mjs",
+    "box": "node packaging/build-box.mjs",
+    "seal": "node packaging/build-seal.mjs",
+    "pack": "npm run label && npm run box && npm run seal",
     "deploy": "sh scripts/deploy-pages.sh"
   },
   "dependencies": {

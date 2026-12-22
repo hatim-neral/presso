@@ -23,6 +23,8 @@ import puppeteer from 'puppeteer-core'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..')
 const cfg = JSON.parse(fs.readFileSync(path.join(here, 'label.config.json'), 'utf8'))
+// legal and nutrition facts are shared with the box and the cap seal
+const product = JSON.parse(fs.readFileSync(path.join(root, 'packaging/product.json'), 'utf8'))
 const outDir = path.join(here, 'out')
 fs.mkdirSync(outDir, { recursive: true })
 
@@ -201,62 +203,118 @@ function front() {
   ].join('\n')
 }
 
+/** writes lines down a card, top to bottom, along arcs; warns when it runs past the bottom */
+function flow(name, x, vTop, vBottom) {
+  let v = vTop
+  const out = []
+  const api = {
+    out,
+    get v() {
+      return v
+    },
+    gap(mm) {
+      v -= mm
+    },
+    line(str, { size = 1.75, weight = 400, fill = C.ink, lead = size * 1.3, dx = 0 } = {}) {
+      v -= lead
+      out.push(arcText(str, x + dx, v, { size, weight, fill, anchor: 'start' }))
+    },
+    lines(arr, opts) {
+      for (const s of arr) api.line(s, opts)
+    },
+    rule(u1, weight = 0.12) {
+      const R = R1 - (v - 0.7)
+      out.push(`<path d="M${pt(P(x, v - 0.7))} A${n3(R)} ${n3(R)} 0 0 0 ${pt(P(u1, v - 0.7))}" fill="none" stroke="${C.ink}" stroke-width="${weight}"/>`)
+      v -= 0.7
+    },
+    check() {
+      if (v < vBottom) console.warn(`! ${name}: text runs ${n3(vBottom - v)} mm past the bottom of the panel`)
+    },
+  }
+  return api
+}
+
+const cardTop = L * 0.9
+
+/** right of the front: what it tastes like, how to use it, how to keep it, what it costs */
 function infoCard() {
   const i = cfg.info
   const u0 = frontHalf + 3
   const u1 = half - safe
-  const x = u0 + 2.6
-  let v = cardV1 - 5.4
-  const out = [`<path d="${sector(u0, u1, cardV0, cardV1)}" fill="${C.card}"/>`]
-  out.push(arcText(i.title, x, v, { size: 3.0, weight: 700, fill: C.ink, anchor: 'start', tracking: -0.04 }))
-  v -= 3.9
-  out.push(arcText(i.subtitle, x, v, { size: 2.6, fill: C.ink, anchor: 'start' }))
-  v -= 7
-  out.push(arcText(i.roast, x, v, { size: 2.5, fill: C.ink, anchor: 'start' }))
-  v -= 4.2
-  out.push(roastDots(x, v + 1, i.roastLevel))
-  v -= 6.6
-  out.push(arcText(i.notesLabel, x, v, { size: 2.2, fill: C.muted, anchor: 'start' }))
-  for (const n of i.notes) {
-    v -= 3.6
-    out.push(arcText(n, x, v, { size: 2.5, fill: C.ink, anchor: 'start' }))
-  }
-  v -= 6.4
-  for (const line of i.howTo) {
-    out.push(arcText(line, x, v, { size: 2.05, fill: C.muted, anchor: 'start' }))
-    v -= 2.9
-  }
-  return out.join('\n')
+  const x = u0 + 2.4
+  const f = flow('right panel', x, cardTop - 1.2, cardV0 + 11)
+  f.line(i.title, { size: 2.7, weight: 700, lead: 3.2 })
+  f.line(i.subtitle, { size: 2.2, lead: 2.9 })
+  f.gap(1.6)
+  f.line(i.roast, { size: 2.0, lead: 2.6 })
+  f.gap(3.4)
+  f.out.push(roastDots(x, f.v + 0.4, i.roastLevel))
+  f.gap(1.4)
+  f.line(`${i.notesLabel}: ${i.notes.slice(0, 2).join(', ').toLowerCase()},`, { size: 1.9, lead: 2.6 })
+  f.line(`${i.notes.slice(2).join(', ').toLowerCase()}.`, { size: 1.9, lead: 2.4 })
+  f.gap(1.4)
+  f.line('How to', { size: 1.85, weight: 700 })
+  f.lines(i.howTo, { size: 1.75 })
+  f.gap(1.2)
+  f.line('Storage', { size: 1.85, weight: 700 })
+  f.lines(product.storage, { size: 1.75 })
+  f.gap(1.2)
+  f.line(`MRP ₹${product.mrp}.00 (incl. of all taxes)`, { size: 1.85, weight: 700 })
+  f.line(`Unit sale price ${product.unitPrice}`, { size: 1.6 })
+  f.check()
+  // batch coding (printed by the filler) and barcode share the foot of the panel
+  const bcH = 8
+  const bcV = cardV0 + 1.6 + bcH / 2
+  f.out.push(
+    `<g transform="${frame(x + 7.2, bcV)}"><rect x="-7.2" y="${-bcH / 2}" width="14.4" height="${bcH}" fill="#fff" stroke="${C.muted}" stroke-width="0.2" stroke-dasharray="0.7 0.5"/><text y="-1.3" font-size="1.35" text-anchor="middle" fill="${C.muted}">Batch / Mfg. /</text><text y="0.6" font-size="1.35" text-anchor="middle" fill="${C.muted}">Best before</text><text y="2.5" font-size="1.2" text-anchor="middle" fill="${C.muted}">(coded at filling)</text></g>`,
+    `<g transform="${frame(u1 - 2.2 - 7.6, bcV)}"><rect x="-7.6" y="${-bcH / 2}" width="15.2" height="${bcH}" fill="#fff" stroke="${C.muted}" stroke-width="0.2" stroke-dasharray="0.7 0.5"/><text y="0.5" font-size="1.4" text-anchor="middle" fill="${C.muted}">EAN-13</text></g>`,
+  )
+  return [`<path d="${sector(u0, u1, cardV0, cardTop)}" fill="${C.card}"/>`, ...f.out].join('\n')
 }
 
+/** left of the front: ingredients, nutrition, the caffeine warning and who made it */
 function legalCard() {
   const u1 = -frontHalf - 3
   const u0 = -half + safe
-  const x = u0 + 2.6
-  const top = L * 0.68
-  const size = 1.85
-  const lead = 2.45
-  let v = top - 4.2
-  const out = [`<path d="${sector(u0, u1, cardV0, top)}" fill="${C.card}"/>`]
-  for (const [head, ...rest] of cfg.legal.lines) {
-    out.push(arcText(head, x, v, { size, weight: rest.length ? 700 : 400, fill: C.ink, anchor: 'start' }))
-    v -= lead
-    for (const line of rest) {
-      out.push(arcText(line, x, v, { size, fill: C.ink, anchor: 'start' }))
-      v -= lead
-    }
-    v -= 0.7
+  const x = u0 + 2.4
+  const xr = u1 - 2.4
+  const n = product.nutrition
+  const f = flow('left panel', x, cardTop - 1.2, cardV0 + 1.2)
+  f.line('Ingredients', { size: 1.85, weight: 700 })
+  f.lines(product.ingredients, { size: 1.75 })
+  f.line(product.allergens, { size: 1.6 })
+  f.gap(1.2)
+  // nutrition table: name, per 100 ml, per serve, %RDA
+  const cols = [xr - 10.6, xr - 5.0, xr]
+  f.line(n.head[0], { size: 1.9, weight: 700, lead: 2.5 })
+  f.rule(xr, 0.35)
+  // two-line column heads: 'per' over '100 ml'
+  const split2 = (h) => [h.slice(0, h.indexOf(' ')), h.slice(h.indexOf(' ') + 1)]
+  const head2 = [split2(n.head[1]), split2(n.head[2]), [n.head[3], '']]
+  for (let r = 0; r < 2; r++) {
+    f.gap(1.75)
+    head2.forEach((h, c) => h[r] && f.out.push(arcText(h[r], cols[c], f.v, { size: 1.35, weight: 600, fill: C.ink, anchor: 'end' })))
   }
-  // barcode space at the foot of the panel
-  const bcH = 8
-  const bcV = cardV0 + 2.4 + bcH / 2
-  if (v + lead - 0.7 - 1.2 < bcV + bcH / 2) {
-    console.warn('! legal text runs into the barcode area: shorten the legal lines or make the label taller')
+  f.rule(xr, 0.15)
+  for (const [name, a, b2, rda] of n.rows) {
+    f.gap(2.05)
+    const indent = name.startsWith('  ')
+    f.out.push(arcText(name.trim(), x + (indent ? 1.4 : 0), f.v, { size: 1.6, weight: indent ? 400 : 600, fill: C.ink, anchor: 'start' }))
+    ;[a, b2, rda].forEach((val, c) => val && f.out.push(arcText(val, cols[c], f.v, { size: 1.6, fill: C.ink, anchor: 'end' })))
+    f.rule(xr, 0.08)
   }
-  out.push(
-    `<g transform="${frame(x + 11, bcV)}"><rect x="-11" y="${-bcH / 2}" width="22" height="${bcH}" fill="#fff" stroke="${C.muted}" stroke-width="0.25" stroke-dasharray="0.8 0.6"/><text y="0.7" font-size="1.8" text-anchor="middle" fill="${C.muted}">EAN-13 barcode</text></g>`,
-  )
-  return out.join('\n')
+  f.line(n.footnote, { size: 1.3, fill: C.muted, lead: 1.9 })
+  f.gap(1.0)
+  f.lines(product.caffeine, { size: 1.55, weight: 700, lead: 2.0 })
+  f.gap(1.0)
+  const [makerHead, ...makerLines] = product.maker
+  f.line(makerHead, { size: 1.6, weight: 700, lead: 2.1 })
+  f.lines(makerLines, { size: 1.6, lead: 2.1 })
+  f.line(`FSSAI Lic. No. ${product.fssai}`, { size: 1.6, lead: 2.1 })
+  f.line(`${product.care[0]}: ${product.care[1]}`, { size: 1.6, lead: 2.1 })
+  f.line(product.origin, { size: 1.6, lead: 2.1 })
+  f.check()
+  return [`<path d="${sector(u0, u1, cardV0, cardTop)}" fill="${C.card}"/>`, ...f.out].join('\n')
 }
 
 // ---------- outlines ----------

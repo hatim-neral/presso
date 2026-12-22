@@ -1,5 +1,5 @@
 {
-  "_readme": "Measure the bottle where the sticker will sit, edit these numbers and the text, then run: npm run label",
+  "_readme": "Measure the bottle where the sticker will sit, edit these numbers and the front text, then run: npm run label. Ingredients, nutrition, storage, price and legal text live in packaging/product.json.",
   "bottle": {
     "diameterAtLabelBottomMm": 56,
     "diameterAtLabelTopMm": 43,
@@ -30,44 +30,9 @@
       "Milk Chocolate"
     ],
     "howTo": [
-      "Shake well. Pour one jigger,",
-      "top with milk, water or ice."
-    ]
-  },
-  "legal": {
-    "lines": [
-      [
-        "Ingredients",
-        "Brewed coffee (100% Arabica),",
-        "water."
-      ],
-      [
-        "Storage",
-        "Refrigerate after opening.",
-        "Use within [__] days."
-      ],
-      [
-        "Mfd. & Mktd. by",
-        "[Company name]",
-        "[Address, City, PIN]"
-      ],
-      [
-        "FSSAI Lic. No.",
-        "[00000000000000]"
-      ],
-      [
-        "Batch [____]   Mfg. [__/__/__]"
-      ],
-      [
-        "Best before [__] days from mfg."
-      ],
-      [
-        "MRP ₹[___] (incl. of all taxes)"
-      ],
-      [
-        "Customer care",
-        "[phone / email]"
-      ]
+      "Pour 10 ml (one side of the jigger),",
+      "or 20 ml for strong. Top with milk,",
+      "water or ice."
     ]
   }
 }

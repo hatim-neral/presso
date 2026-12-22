@@ -1,0 +1,6 @@
+{
+  "_readme": "Inside size of the mailer box in mm. The defaults fit one 300 ml bottle (about 220 mm tall and 58 mm wide, measured from a photo) lying down, with the jigger beside it. Measure the real bottle and jigger, add about 10 mm of padding each way, then run: npm run box",
+  "inside": { "length": 240, "width": 130, "depth": 70 },
+  "boardMm": 1.5,
+  "bleedMm": 3
+}

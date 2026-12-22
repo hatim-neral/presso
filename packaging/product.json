@@ -1,0 +1,41 @@
+{
+  "_readme": "One place for what the law and the customer need to read. The bottle label (npm run label), the box (npm run box) and the cap seal (npm run seal) all read this file. Anything in [square brackets] is a placeholder. The nutrition numbers are SAMPLE values: replace them with your lab report before printing.",
+  "product": "Espresso Concentrate",
+  "bean": "100% Arabica Coffee",
+  "netQty": "300 ml",
+  "mrp": 599,
+  "unitPrice": "₹199.67 per 100 ml",
+  "contents": ["One 300 ml bottle of PRESSO", "One steel jigger, 10 ml and 20 ml"],
+  "ingredients": ["Brewed coffee (100% Arabica),", "water."],
+  "allergens": "Allergens: none.",
+  "caffeine": ["Contains caffeine. Not recommended for", "children, pregnant or lactating women."],
+  "storage": [
+    "Shake well before use.",
+    "Best before 6 months from manufacture.",
+    "Once opened, keep refrigerated and",
+    "use within 30 days."
+  ],
+  "nutrition": {
+    "sample": true,
+    "serve": "10 ml",
+    "head": ["Nutrition information", "per 100 ml", "per 10 ml", "%RDA*"],
+    "rows": [
+      ["Energy (kcal)", "12", "1.2", "0.1%"],
+      ["Protein (g)", "0.6", "0.1", ""],
+      ["Carbohydrate (g)", "1.9", "0.2", ""],
+      ["  Total sugars (g)", "0", "0", ""],
+      ["  Added sugars (g)", "0", "0", "0%"],
+      ["Total fat (g)", "0.1", "0", "0%"],
+      ["  Saturated fat (g)", "0", "0", "0%"],
+      ["  Trans fat (g)", "0", "0", "0%"],
+      ["Sodium (mg)", "15", "1.5", "0.1%"],
+      ["Caffeine (mg)", "600", "60", ""]
+    ],
+    "footnote": "*Per serve, of a 2,000 kcal daily diet."
+  },
+  "maker": ["Mfd. & Mktd. by", "[Company name]", "[Address, City, PIN]"],
+  "fssai": "[00000000000000]",
+  "origin": "Country of origin: India",
+  "care": ["Customer care", "[phone]  [email]"],
+  "instagram": "@presso.in"
+}
