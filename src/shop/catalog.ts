@@ -75,6 +75,9 @@ export const WORKDAYS = 22
 /** what one drink of PRESSO costs, at the fewest drinks a bottle makes */
 export const perDrink = (id: PackId) => PACKS[id].price / PACKS[id].bottles / 25
 
+/** PLACEHOLDER: the real inbox. The contact page shows it highlighted until it's set. */
+export const EMAIL = 'hello@presso.in'
+
 export const INSTAGRAM = { handle: '@presso.in', url: 'https://www.instagram.com/presso.in/' }
 
 const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 })

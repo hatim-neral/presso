@@ -14,6 +14,10 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         main: page('index.html'),
+        product: page('product/index.html'),
+        about: page('about/index.html'),
+        recipes: page('recipes/index.html'),
+        contact: page('contact/index.html'),
         checkout: page('checkout/index.html'),
         faq: page('faq/index.html'),
         policies: page('policies/index.html'),

@@ -354,7 +354,7 @@ a {
   padding: clamp(5rem, 14vh, 9rem) var(--gutter) clamp(5rem, 12vh, 8rem);
 }
 
-.maths h2 {
+.maths :is(h1, h2) {
   max-width: 15ch;
   font-size: var(--step-3);
   line-height: 1.02;
@@ -587,7 +587,7 @@ a {
   white-space: nowrap;
 }
 
-.how-text h2 {
+.how-text :is(h1, h2) {
   font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.75rem);
   line-height: 0.95;
   font-weight: 700;
@@ -707,7 +707,7 @@ a {
   max-width: 38rem;
 }
 
-.letter h2 {
+.letter :is(h1, h2) {
   font-size: var(--step-3);
   line-height: 1.02;
   font-weight: 700;
@@ -818,7 +818,7 @@ a {
   border-radius: 50%;
 }
 
-.bottle-text h2 {
+.bottle-text :is(h1, h2) {
   max-width: 13ch;
   font-size: var(--step-3);
   line-height: 1;
@@ -1041,7 +1041,7 @@ a {
   margin: 0 auto;
 }
 
-.quiz-intro h2 {
+.quiz-intro :is(h1, h2) {
   font-size: var(--step-4);
   line-height: 0.92;
   font-weight: 700;
@@ -1250,7 +1250,7 @@ a {
   margin-bottom: clamp(2rem, 5vh, 3.5rem);
 }
 
-.menu-head h2 {
+.menu-head :is(h1, h2) {
   font-size: var(--step-3);
   line-height: 1;
   font-weight: 700;
@@ -1566,9 +1566,6 @@ a {
     font-size: 0.9rem;
   }
 
-  .nav .nav-extra {
-    display: none;
-  }
 
   .sticky-buy {
     left: 0.75rem;
@@ -1614,4 +1611,222 @@ a {
   .sticky-buy.is-shown {
     transition: none;
   }
+}
+
+/* ---------- site menu: links on wide screens, a "Menu" sheet on narrow ones ---------- */
+
+.nav .menu-toggle {
+  position: relative;
+  z-index: 1;
+  padding: 0.55rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--espresso);
+  cursor: pointer;
+}
+
+.nav a[aria-current='page'],
+.page-nav > a.nav-link[aria-current='page'] {
+  color: var(--red);
+}
+
+.nav-menu,
+.page-menu {
+  display: none;
+}
+
+.page-menu {
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--espresso);
+  cursor: pointer;
+}
+
+.page-menu:hover {
+  color: var(--red);
+}
+
+@media (max-width: 960px) {
+  .nav .nav-link,
+  .page-nav > .nav-link {
+    display: none;
+  }
+
+  .nav .nav-menu,
+  .page-nav > .page-menu {
+    display: block;
+  }
+}
+
+.menu-sheet {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1.25rem var(--gutter) 2.5rem;
+  border: 0;
+  background: var(--cream);
+  color: var(--espresso);
+  flex-direction: column;
+}
+
+.menu-sheet[open] {
+  display: flex;
+}
+
+.menu-sheet::backdrop {
+  background: var(--cream);
+}
+
+.menu-sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-sheet-logo img {
+  width: 7rem;
+}
+
+.menu-sheet-close {
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--espresso);
+  cursor: pointer;
+}
+
+.menu-sheet-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: auto 0;
+  padding: 2rem 0;
+}
+
+.menu-sheet-links a {
+  width: max-content;
+  font-size: clamp(2.5rem, 11vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+
+.menu-sheet-links a[aria-current='page'],
+.menu-sheet-links a:hover {
+  color: var(--red);
+}
+
+.menu-sheet-buy {
+  align-self: stretch;
+}
+
+/* ---------- home: one photo per page ---------- */
+
+.doors {
+  max-width: 84rem;
+  margin: 0 auto;
+  padding: clamp(4rem, 11vh, 7rem) var(--gutter);
+}
+
+.doors-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.door {
+  display: grid;
+  gap: 0.35rem;
+  text-decoration: none;
+  border-radius: 1.25rem;
+}
+
+.door-img {
+  display: block;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 0.9rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.door-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.door-title {
+  font-size: var(--step-2);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.door-line {
+  max-width: 32ch;
+  color: var(--roast);
+}
+
+.door:hover .door-title {
+  color: var(--red);
+}
+
+@media (max-width: 760px) {
+  .doors-list {
+    grid-template-columns: 1fr;
+  }
+
+  .door-img {
+    aspect-ratio: 5 / 4;
+  }
+}
+
+/* ---------- recipes: the menu as the page's opener ---------- */
+
+.menu-lede {
+  margin-top: 1rem;
+  max-width: 40ch;
+  color: var(--crema);
+}
+
+/* ---------- about: what to do after the letter ---------- */
+
+.next-step {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: clamp(3.5rem, 9vh, 6rem) var(--gutter);
+  text-align: center;
+}
+
+.next-step p {
+  font-size: var(--step-2);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.next-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
 }

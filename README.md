@@ -67,7 +67,9 @@ npm run pack    # label, box and seal together
 
 ## Pages
 
-- `/` home, `/checkout/`, `/faq/`, `/policies/`. Each has its own HTML file, listed in `vite.config.ts`, so only the home page loads the WebGL hero.
+- `/` home (hero, one photo link per page, the packs), `/product/`, `/about/`, `/recipes/`, `/contact/`, `/checkout/`, `/faq/`, `/policies/`. Each has its own HTML file, listed in `vite.config.ts`, so only the home page loads the WebGL hero.
+- The menu (Product, About us, Recipes, Contact, Say hi) is `NAV` in `src/site/Chrome.tsx`; "Say hi" opens Instagram. Below 960 px wide it folds into a Menu button. The big sections live in `src/site/sections.tsx`, shared by the pages.
+- Contact has no server: its form opens the visitor's email app addressed to `EMAIL` in `src/shop/catalog.ts` (a placeholder until you set the real inbox).
 - Prices, the jigger add-on, shipping, shelf life and the Instagram handle live in `src/shop/catalog.ts`.
 - Text still waiting on real details is wrapped in `<Ph>` and shows highlighted in yellow. Search for `<Ph>` to find every one.
 - Checkout validates the form but takes no payment yet. Connect a payment provider in `onSubmit` in `src/pages/Checkout.tsx`.
