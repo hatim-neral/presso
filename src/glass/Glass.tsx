@@ -7,6 +7,13 @@ type Props<T extends ElementType> = {
   glass?: GlassOptions
 } & Omit<ComponentPropsWithoutRef<T>, 'as' | 'children'>
 
+/**
+ * Phones and touch screens get a plain CSS surface instead of the WebGL glass: their GPUs
+ * draw the shader with artefacts (a stray disc on the pill's end), and over the plain cream
+ * of the phone hero there is nothing worth refracting anyway.
+ */
+const FLAT = '(max-width: 760px), (pointer: coarse)'
+
 /** Wraps any element in a liquid-glass surface that refracts the live hero behind it. */
 export function Glass<T extends ElementType = 'div'>({ as, children, glass, className, ...rest }: Props<T>) {
   const Tag = (as ?? 'div') as ElementType
@@ -16,11 +23,27 @@ export function Glass<T extends ElementType = 'div'>({ as, children, glass, clas
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const g = new LiquidGlass(el, opts.current)
-    glassRegistry.glasses.add(g)
+    const mq = window.matchMedia(FLAT)
+    let g: LiquidGlass | null = null
+    const sync = () => {
+      el.classList.toggle('glass-flat', mq.matches)
+      if (mq.matches && g) {
+        glassRegistry.glasses.delete(g)
+        g.destroy()
+        g = null
+      } else if (!mq.matches && !g) {
+        g = new LiquidGlass(el, opts.current)
+        glassRegistry.glasses.add(g)
+      }
+    }
+    sync()
+    mq.addEventListener('change', sync)
     return () => {
-      glassRegistry.glasses.delete(g)
-      g.destroy()
+      mq.removeEventListener('change', sync)
+      if (g) {
+        glassRegistry.glasses.delete(g)
+        g.destroy()
+      }
     }
   }, [])
 
